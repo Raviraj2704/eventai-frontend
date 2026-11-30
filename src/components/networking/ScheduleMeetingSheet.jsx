@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Schedule 1-2-1 sheet (request a meeting, or edit a pending one)
 // File: src/components/networking/ScheduleMeetingSheet.jsx
 // Real API only:
@@ -110,7 +110,7 @@ export default function ScheduleMeetingSheet({ userId, meeting, onClose, onSaved
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-lg bg-[#0000c8] text-white py-3 font-semibold disabled:opacity-50"
+            className="w-full rounded-lg bg-[#111827] text-white py-3 font-semibold disabled:opacity-50"
           >
             {saving ? 'Saving...' : editing ? 'Save changes' : 'Send request'}
           </button>

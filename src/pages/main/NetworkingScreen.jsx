@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Networking Screen
 // File: src/pages/main/NetworkingScreen.jsx
 // Design: Representatives list from the video (search, filter, rows with
@@ -257,7 +257,7 @@ const NetworkingScreen = () => {
             placeholder="Search attendees..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-transparent rounded-[16px] text-[15px] focus:bg-white focus:border-[#0000c8] focus:shadow-sm transition-all placeholder:text-slate-400 text-slate-800 outline-none"
+            className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-transparent rounded-[16px] text-[15px] focus:bg-white focus:border-[#111827] focus:shadow-sm transition-all placeholder:text-slate-400 text-slate-800 outline-none"
           />
         </div>
         <button
@@ -278,7 +278,7 @@ const NetworkingScreen = () => {
                 setDesignationOpen(false);
               }}
               className={`block w-full text-left px-4 py-3 text-[14px] hover:bg-slate-50 transition-colors ${
-                designationFilter === 'all' ? 'font-bold text-[#0000c8]' : 'font-medium text-slate-700'
+                designationFilter === 'all' ? 'font-bold text-[#111827]' : 'font-medium text-slate-700'
               }`}
             >
               All job titles
@@ -292,7 +292,7 @@ const NetworkingScreen = () => {
                   setDesignationOpen(false);
                 }}
                 className={`block w-full text-left px-4 py-3 text-[14px] hover:bg-slate-50 transition-colors ${
-                  designationFilter === title ? 'font-bold text-[#0000c8]' : 'font-medium text-slate-700'
+                  designationFilter === title ? 'font-bold text-[#111827]' : 'font-medium text-slate-700'
                 }`}
               >
                 {title}
@@ -357,7 +357,7 @@ const NetworkingScreen = () => {
                     <button
                       type="button"
                       onClick={() => setMeetingWith(u.id)}
-                      className="flex items-center justify-center gap-1.5 w-full rounded-full border border-slate-200 bg-white text-slate-700 py-2 px-4 text-[12px] font-bold hover:border-[#0000c8] hover:text-[#0000c8] transition-colors"
+                      className="flex items-center justify-center gap-1.5 w-full rounded-full border border-slate-200 bg-white text-slate-700 py-2 px-4 text-[12px] font-bold hover:border-[#111827] hover:text-[#111827] transition-colors"
                     >
                       <CalendarPlus size={14} strokeWidth={2.5} /> Schedule
                     </button>
@@ -477,7 +477,7 @@ const NetworkingScreen = () => {
                     >
                       <div
                         className={`px-5 py-3 text-[15px] break-words shadow-sm ${
-                          mine ? 'bg-[#0000c8] text-white rounded-[20px] rounded-br-sm' : 'bg-slate-50 border border-slate-100 text-slate-800 rounded-[20px] rounded-bl-sm'
+                          mine ? 'bg-[#111827] text-white rounded-[20px] rounded-br-sm' : 'bg-slate-50 border border-slate-100 text-slate-800 rounded-[20px] rounded-bl-sm'
                         }`}
                       >
                         {m.content}
@@ -502,13 +502,13 @@ const NetworkingScreen = () => {
                 value={chatText}
                 onChange={(e) => setChatText(e.target.value)}
                 placeholder="Type your message..."
-                className="flex-1 px-5 py-3.5 bg-slate-50 rounded-full text-[15px] focus:bg-white focus:border-[#0000c8] border border-transparent transition-all outline-none placeholder:text-slate-400 text-slate-800 shadow-inner"
+                className="flex-1 px-5 py-3.5 bg-slate-50 rounded-full text-[15px] focus:bg-white focus:border-[#111827] border border-transparent transition-all outline-none placeholder:text-slate-400 text-slate-800 shadow-inner"
               />
               <button
                 type="submit"
                 disabled={sending || !chatText.trim()}
                 aria-label="Send message"
-                className="w-14 h-14 rounded-full bg-[#0000c8] text-white flex items-center justify-center shadow-md disabled:opacity-50 active:scale-95 transition-transform shrink-0"
+                className="w-14 h-14 rounded-full bg-[#111827] text-white flex items-center justify-center shadow-md disabled:opacity-50 active:scale-95 transition-transform shrink-0"
               >
                 <Send size={18} className="ml-0.5" />
               </button>

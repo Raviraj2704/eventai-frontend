@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Speakers Screen - ADOBE XD EXACT MATCH
 // File: src/pages/gamification/SpeakersScreen.jsx
 // ============================================================================
@@ -241,7 +241,7 @@ const SpeakersScreen = () => {
                   {session.title || "How to book meetings fully automated..."}
                 </h4>
                 <div className="flex items-center gap-2 text-[12px] font-semibold text-slate-500 mb-5">
-                  <div className="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center text-[8px]">📍</div>
+                  <div className="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center text-[8px]">ðŸ“</div>
                   Primary Hall (Meeting room 1)
                 </div>
                 <div className="flex justify-between items-center border-t border-slate-100 pt-4">
@@ -277,7 +277,7 @@ const SpeakersScreen = () => {
                 onChange={(e) => setSpeakerNote(e.target.value)}
                 placeholder="Type here"
                 rows={4}
-                className="w-full bg-white border border-slate-200 rounded-2xl px-4 pt-8 pb-3 text-[14px] font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8] resize-none shadow-sm transition"
+                className="w-full bg-white border border-slate-200 rounded-2xl px-4 pt-8 pb-3 text-[14px] font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827] resize-none shadow-sm transition"
               />
             </div>
           </div>
@@ -341,7 +341,7 @@ const SpeakersScreen = () => {
                 placeholder="Search here"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-full text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:bg-white transition"
+                className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-full text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:bg-white transition"
               />
             </div>
             <button

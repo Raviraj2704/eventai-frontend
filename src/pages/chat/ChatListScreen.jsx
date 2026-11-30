@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File: src/pages/chat/ChatListScreen.jsx
 // Purpose: Live Chat Directory with "Start New Chat" Feature
 // ============================================================================
@@ -135,7 +135,7 @@ export default function ChatListScreen() {
       {/* Floating Action Button */}
       <button 
         onClick={handleOpenNewChat}
-        className="fixed bottom-24 right-6 w-14 h-14 bg-[#0000c8] rounded-full flex items-center justify-center shadow-lg shadow-blue-900/30 hover:bg-blue-800 transition-colors"
+        className="fixed bottom-24 right-6 w-14 h-14 bg-[#111827] rounded-full flex items-center justify-center shadow-lg shadow-blue-900/30 hover:bg-blue-800 transition-colors"
       >
         <MessageSquarePlus size={24} className="text-white" />
       </button>
@@ -167,7 +167,7 @@ export default function ChatListScreen() {
                     </div>
                     <button 
                       onClick={() => handleSendRequest(user.id)}
-                      className="bg-blue-50 text-[#0000c8] px-4 py-1.5 rounded-full text-[13px] font-bold hover:bg-blue-100"
+                      className="bg-blue-50 text-[#111827] px-4 py-1.5 rounded-full text-[13px] font-bold hover:bg-blue-100"
                     >
                       Connect
                     </button>

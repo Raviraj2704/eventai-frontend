@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Reschedule sheet: propose a new time for a confirmed meeting
 // File: src/components/networking/TimeProposalSheet.jsx
 // Real API only:
@@ -67,7 +67,7 @@ export default function TimeProposalSheet({ meeting, onClose, onSaved }) {
               <input type="datetime-local" value={end} onChange={(e) => setEnd(e.target.value)} className={`${inputClass} mt-1`} />
             </div>
           </div>
-          <button type="submit" disabled={saving} className="w-full rounded-lg bg-[#0000c8] text-white py-3 font-semibold disabled:opacity-50">
+          <button type="submit" disabled={saving} className="w-full rounded-lg bg-[#111827] text-white py-3 font-semibold disabled:opacity-50">
             {saving ? 'Sending...' : 'Propose new time'}
           </button>
         </form>

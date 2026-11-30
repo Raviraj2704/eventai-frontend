@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Activity Hub (Instagram-Style Social Feed)
 // File: src/pages/engagement/ActivityHubScreen.jsx
 // ============================================================================
@@ -135,11 +135,11 @@ const formatCommentTime = (iso) => {
 };
 
 const EMOJI_MAP = {
-  like: { emoji: '👍', label: 'Like', color: 'text-blue-600' },
-  love: { emoji: '❤️', label: 'Love', color: 'text-rose-600' },
-  smile: { emoji: '😊', label: 'Smile', color: 'text-amber-500' },
-  haha: { emoji: '😆', label: 'Haha', color: 'text-amber-500' },
-  wow: { emoji: '😲', label: 'Wow', color: 'text-amber-500' },
+  like: { emoji: 'ðŸ‘', label: 'Like', color: 'text-blue-600' },
+  love: { emoji: 'â¤ï¸', label: 'Love', color: 'text-rose-600' },
+  smile: { emoji: 'ðŸ˜Š', label: 'Smile', color: 'text-amber-500' },
+  haha: { emoji: 'ðŸ˜†', label: 'Haha', color: 'text-amber-500' },
+  wow: { emoji: 'ðŸ˜²', label: 'Wow', color: 'text-amber-500' },
 };
 
 // ----------------------------------------------------------------------------
@@ -186,7 +186,7 @@ function CreatePostModal({ onClose, onPost, me }) {
         <button
           onClick={handleSubmit}
           disabled={(!draft.trim() && !selectedImage) || posting}
-          className="text-[15px] font-bold text-[#0000c8] disabled:opacity-40"
+          className="text-[15px] font-bold text-[#111827] disabled:opacity-40"
         >
           {posting ? 'Posting...' : 'Share'}
         </button>
@@ -364,12 +364,12 @@ function CommentsModal({ post, me, onClose, onCountChange }) {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Write A Public Comment..."
-            className="flex-1 bg-white border border-slate-200 rounded-xl px-4 py-3 text-[14px] text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#0000c8] transition-all"
+            className="flex-1 bg-white border border-slate-200 rounded-xl px-4 py-3 text-[14px] text-slate-800 focus:outline-none focus:ring-1 focus:ring-[#111827] transition-all"
           />
           <button
             type="submit"
             disabled={!draft.trim() || posting}
-            className="w-12 h-11 rounded-xl bg-[#0000c8] text-white flex items-center justify-center disabled:opacity-40 shrink-0 shadow-sm"
+            className="w-12 h-11 rounded-xl bg-[#111827] text-white flex items-center justify-center disabled:opacity-40 shrink-0 shadow-sm"
           >
             <Send size={18} />
           </button>
@@ -509,13 +509,13 @@ function SocialPostCard({ post, me, isAdmin, onReact, onDelete, onOpenComments }
         <div className="flex items-center gap-1.5">
           <div className="flex items-center -space-x-1">
             <span className="w-5 h-5 rounded-full bg-blue-500 text-white flex items-center justify-center text-[10px]">
-              👍
+              ðŸ‘
             </span>
             <span className="w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px]">
-              ❤️
+              â¤ï¸
             </span>
             <span className="w-5 h-5 rounded-full bg-amber-400 text-white flex items-center justify-center text-[10px]">
-              😂
+              ðŸ˜‚
             </span>
           </div>
           <span className="font-semibold text-slate-600 ml-1">{totalReactions}</span>
@@ -540,35 +540,35 @@ function SocialPostCard({ post, me, isAdmin, onReact, onDelete, onOpenComments }
               className="w-9 h-9 rounded-full bg-blue-500 text-white flex items-center justify-center text-[20px] hover:scale-125 transition-transform"
               title="Like"
             >
-              👍
+              ðŸ‘
             </button>
             <button
               onClick={() => setReaction('love')}
               className="w-9 h-9 rounded-full bg-rose-500 text-white flex items-center justify-center text-[20px] hover:scale-125 transition-transform"
               title="Love"
             >
-              ❤️
+              â¤ï¸
             </button>
             <button
               onClick={() => setReaction('smile')}
               className="text-[28px] hover:scale-125 transition-transform"
               title="Smile"
             >
-              😊
+              ðŸ˜Š
             </button>
             <button
               onClick={() => setReaction('haha')}
               className="text-[28px] hover:scale-125 transition-transform"
               title="Haha"
             >
-              😆
+              ðŸ˜†
             </button>
             <button
               onClick={() => setReaction('wow')}
               className="text-[28px] hover:scale-125 transition-transform"
               title="Wow"
             >
-              😲
+              ðŸ˜²
             </button>
           </div>
         )}
@@ -799,7 +799,7 @@ export default function ActivityHubScreen() {
 
         <button
           onClick={() => setShowCreatePost(true)}
-          className="text-slate-900 hover:text-[#0000c8] transition-colors"
+          className="text-slate-900 hover:text-[#111827] transition-colors"
           aria-label="Create Post"
         >
           <PlusSquare size={24} strokeWidth={2} />

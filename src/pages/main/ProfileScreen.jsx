@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // ProfileScreen.jsx (matches Adobe XD screens 11, 12, 13, 14, 15)
 // File: frontend/src/pages/main/ProfileScreen.jsx
 // ============================================================================
@@ -334,7 +334,7 @@ export default function ProfileScreen() {
                 <BarChart2 size={18} className="text-blue-600" />
                 <span className="text-sm font-medium text-slate-800">My Analytics</span>
               </div>
-              <span className="text-lg text-slate-400">›</span>
+              <span className="text-lg text-slate-400">â€º</span>
             </button>
 
             <button
@@ -345,7 +345,7 @@ export default function ProfileScreen() {
                 <Globe size={18} className="text-slate-700" />
                 <span className="text-sm font-medium text-slate-800">Time Zone</span>
               </div>
-              <span className="text-lg text-slate-400">›</span>
+              <span className="text-lg text-slate-400">â€º</span>
             </button>
 
             <div className="flex items-center justify-between p-4 border-b border-slate-100">
@@ -388,7 +388,7 @@ export default function ProfileScreen() {
             <button type="button" onClick={() => navigate('/privacy')} className="hover:text-slate-600 underline">
               Privacy Policy
             </button>
-            <span>•</span>
+            <span>â€¢</span>
             <button type="button" onClick={() => navigate('/terms')} className="hover:text-slate-600 underline">
               Terms of Service
             </button>
@@ -494,7 +494,7 @@ export default function ProfileScreen() {
             <button
               type="submit"
               disabled={isSaving}
-              className="w-full bg-[#0000c8] hover:bg-blue-800 text-white font-semibold py-3.5 rounded-xl transition text-sm shadow-md disabled:opacity-60"
+              className="w-full bg-[#111827] hover:bg-blue-800 text-white font-semibold py-3.5 rounded-xl transition text-sm shadow-md disabled:opacity-60"
             >
               {isSaving ? 'Saving...' : 'Save Changes'}
             </button>
@@ -541,7 +541,7 @@ export default function ProfileScreen() {
                   setShowTimeZoneModal(false);
                   toast.success('Timezone updated');
                 }}
-                className="w-full bg-[#0000c8] hover:bg-blue-800 text-white font-semibold py-3.5 rounded-xl transition text-sm mt-2"
+                className="w-full bg-[#111827] hover:bg-blue-800 text-white font-semibold py-3.5 rounded-xl transition text-sm mt-2"
               >
                 Save Changes
               </button>
@@ -564,7 +564,7 @@ export default function ProfileScreen() {
                 setShowSuccessModal(false);
                 setIsEditing(false);
               }}
-              className="w-full bg-[#0000c8] hover:bg-blue-800 text-white font-semibold py-3.5 rounded-xl transition text-sm"
+              className="w-full bg-[#111827] hover:bg-blue-800 text-white font-semibold py-3.5 rounded-xl transition text-sm"
             >
               My Profile
             </button>
@@ -590,7 +590,7 @@ export default function ProfileScreen() {
               </button>
               <button
                 onClick={handleLogout}
-                className="flex-1 bg-[#0000c8] hover:bg-blue-800 text-white font-semibold py-3.5 rounded-xl transition text-sm shadow-md"
+                className="flex-1 bg-[#111827] hover:bg-blue-800 text-white font-semibold py-3.5 rounded-xl transition text-sm shadow-md"
               >
                 Yes, Logout
               </button>

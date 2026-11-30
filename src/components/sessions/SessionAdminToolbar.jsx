@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Sessions toolbar: Create (organizer), Propose (speaker), Pending and My proposals
 // File: src/components/sessions/SessionAdminToolbar.jsx
 // Real API only:
@@ -131,7 +131,7 @@ export default function SessionAdminToolbar({ onChanged }) {
           <button
             type="button"
             onClick={() => setCreateMode('create')}
-            className="flex items-center gap-1 rounded-lg bg-[#0000c8] text-white px-3 py-2 text-sm font-semibold"
+            className="flex items-center gap-1 rounded-lg bg-[#111827] text-white px-3 py-2 text-sm font-semibold"
           >
             <Plus size={16} />
             Create session
@@ -142,7 +142,7 @@ export default function SessionAdminToolbar({ onChanged }) {
           <button
             type="button"
             onClick={() => setCreateMode('propose')}
-            className="flex items-center gap-1 rounded-lg bg-[#0000c8] text-white px-3 py-2 text-sm font-semibold"
+            className="flex items-center gap-1 rounded-lg bg-[#111827] text-white px-3 py-2 text-sm font-semibold"
           >
             <Plus size={16} />
             Propose session

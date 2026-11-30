@@ -203,7 +203,7 @@ export default function LoginScreen() {
   const inputClass =
     'flex-1 bg-transparent text-[15px] font-medium text-slate-800 focus:outline-none placeholder:text-slate-400';
   const btnClass =
-    'w-full rounded-[14px] bg-[#0000c8] text-white py-4 text-[15px] font-bold shadow-md shadow-blue-900/10 hover:bg-blue-800 transition disabled:opacity-50 flex items-center justify-center gap-2';
+    'w-full rounded-[14px] bg-[#111827] text-white py-4 text-[15px] font-bold shadow-md shadow-blue-900/10 hover:bg-blue-800 transition disabled:opacity-50 flex items-center justify-center gap-2';
 
   return (
     <div className="min-h-screen bg-white max-w-[430px] mx-auto flex flex-col justify-center px-6 relative">
@@ -245,7 +245,7 @@ export default function LoginScreen() {
           <button
             type="button"
             onClick={() => setView('login')}
-            className="w-full text-[14px] font-bold text-[#0000c8] hover:underline mt-4"
+            className="w-full text-[14px] font-bold text-[#111827] hover:underline mt-4"
           >
             Back to Login
           </button>
@@ -255,7 +255,7 @@ export default function LoginScreen() {
       {view === 'success' && (
         <div className="text-center space-y-5">
           <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mx-auto">
-            <Mail size={30} className="text-[#0000c8]" />
+            <Mail size={30} className="text-[#111827]" />
           </div>
           <p className="text-[14px] font-medium text-slate-600 px-4">
             We've sent password reset instructions to{' '}
@@ -354,14 +354,14 @@ export default function LoginScreen() {
             <label className="flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
-                className="w-4 h-4 rounded border-slate-300 text-[#0000c8]"
+                className="w-4 h-4 rounded border-slate-300 text-[#111827]"
               />
               <span className="text-[13px] font-medium text-slate-600">Remember me</span>
             </label>
             <button
               type="button"
               onClick={() => setView('forgot')}
-              className="text-[13px] font-bold text-[#0000c8] hover:underline"
+              className="text-[13px] font-bold text-[#111827] hover:underline"
             >
               Forgot password?
             </button>
@@ -377,7 +377,7 @@ export default function LoginScreen() {
               <button
                 type="button"
                 onClick={() => navigate('/register')}
-                className="text-[#0000c8] font-bold hover:underline"
+                className="text-[#111827] font-bold hover:underline"
               >
                 Create Account
               </button>
@@ -405,5 +405,6 @@ export default function LoginScreen() {
     </div>
   );
 }
+
 
 

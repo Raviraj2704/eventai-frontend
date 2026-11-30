@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Social post card and comments sheet (shared by Social Wall and Activity Hub)
 // File: src/components/social/SocialPostCard.jsx
 // Real API only:
@@ -369,7 +369,7 @@ export function CommentsSheet({ post, onClose, onCountChange }) {
             type="submit"
             disabled={sending || !text.trim()}
             aria-label="Send comment"
-            className="w-11 h-11 rounded-lg bg-[#0000c8] text-white flex items-center justify-center disabled:opacity-50"
+            className="w-11 h-11 rounded-lg bg-[#111827] text-white flex items-center justify-center disabled:opacity-50"
           >
             <Send size={18} />
           </button>

@@ -1,4 +1,4 @@
-.create-session-form {
+﻿.create-session-form {
   background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
   border: 1px solid #334155;
   border-radius: 12px;
@@ -93,7 +93,7 @@
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #2563eb;
+  background: #111827;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
 }

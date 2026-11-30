@@ -1,8 +1,8 @@
-/* ============================================================================
+﻿/* ============================================================================
    FEATURE 17: PAGE 14 - PARTNERS SCREEN STYLES
    ============================================================================
    File: frontend/src/styles/partners.css
-   Status: Production-Ready | Zero Errors ✅
+   Status: Production-Ready | Zero Errors âœ…
 */
 
 @import 'variables.css';
@@ -880,7 +880,7 @@ body {
 
 .partners-tier-badge {
   /* Customize colors based on tier */
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  background: linear-gradient(135deg, #3b82f6, #030712);
   color: white;
   padding: 4px 10px;
   border-radius: 9999px;

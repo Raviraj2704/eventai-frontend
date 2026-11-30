@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MessageSquare, Bell, Megaphone, ChevronRight, Sparkles, BarChart3, Trophy } from 'lucide-react';
 
@@ -61,7 +61,7 @@ const SocialWallIcon = () => (
       </linearGradient>
       <linearGradient id="sw-blue" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stopColor="#00E5FF" />
-        <stop offset="100%" stopColor="#0066FF" />
+        <stop offset="100%" stopColor="#111827" />
       </linearGradient>
     </defs>
     <rect x="8" y="16" width="22" height="18" rx="6" fill="url(#sw-pink)" />
@@ -495,7 +495,7 @@ export default function HubScreen() {
                 onClick={() => setShowEngagementSheet(false)}
                 className="text-slate-400 hover:text-slate-600 font-bold text-xl"
               >
-                ✕
+                âœ•
               </button>
             </div>
             
@@ -504,7 +504,7 @@ export default function HubScreen() {
               className="w-full flex items-center gap-4 p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 transition-colors border border-slate-100"
             >
               <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
-                📊
+                ðŸ“Š
               </div>
               <div className="text-left font-bold text-slate-800">Polls</div>
             </button>
@@ -514,7 +514,7 @@ export default function HubScreen() {
               className="w-full flex items-center gap-4 p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 transition-colors border border-slate-100"
             >
               <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
-                🏅
+                ðŸ…
               </div>
               <div className="text-left font-bold text-slate-800">Leaderboard</div>
             </button>

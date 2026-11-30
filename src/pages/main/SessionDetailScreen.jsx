@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Session Detail Screen (matches the reference video)
 // File: src/pages/main/SessionDetailScreen.jsx
 // Route: /sessions/:id
@@ -338,7 +338,7 @@ export default function SessionDetailScreen() {
         <button
           type="button"
           onClick={() => navigate('/sessions')}
-          className="px-4 py-2 rounded-lg bg-[#0000c8] text-white font-medium"
+          className="px-4 py-2 rounded-lg bg-[#111827] text-white font-medium"
         >
           Back to sessions
         </button>
@@ -393,7 +393,7 @@ export default function SessionDetailScreen() {
       {item.is_admin_viewer && (
         <div className="mx-4 mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-            <Users size={15} className="text-[#0000c8]" />
+            <Users size={15} className="text-[#111827]" />
             <span>
               Checked in: {item.checked_in_count || 0} / {item.attendee_count || 0} scheduled
             </span>
@@ -500,7 +500,7 @@ export default function SessionDetailScreen() {
               onClick={() => toggleReaction(key)}
               disabled={busy === `reaction-${key}`}
               aria-label={label}
-              className={`flex items-center gap-1.5 text-sm ${active ? 'text-[#0000c8] font-semibold' : 'text-slate-500'}`}
+              className={`flex items-center gap-1.5 text-sm ${active ? 'text-[#111827] font-semibold' : 'text-slate-500'}`}
             >
               <Icon size={18} />
               <span>{reactionCounts[key] || 0}</span>
@@ -544,7 +544,7 @@ export default function SessionDetailScreen() {
           onClick={toggleSchedule}
           disabled={busy === 'schedule'}
           className={`w-full flex items-center justify-center gap-2 rounded-xl py-3 font-semibold disabled:opacity-50 ${
-            item.is_scheduled ? 'bg-slate-100 text-slate-800' : 'bg-[#0000c8] text-white'
+            item.is_scheduled ? 'bg-slate-100 text-slate-800' : 'bg-[#111827] text-white'
           }`}
         >
           {item.is_scheduled ? <CheckCircle2 size={18} /> : <Calendar size={18} />}
@@ -617,7 +617,7 @@ export default function SessionDetailScreen() {
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="text-sm text-[#0000c8] font-medium mt-1"
+              className="text-sm text-[#111827] font-medium mt-1"
             >
               {expanded ? 'Show less' : 'Read more'}
             </button>
@@ -653,7 +653,7 @@ export default function SessionDetailScreen() {
                       <p className="text-sm font-semibold text-slate-900 truncate">{sp.name}</p>
                       {(sp.designation || sp.company) && (
                         <p className="text-xs text-slate-500 truncate mt-0.5">
-                          {[sp.designation, sp.company].filter(Boolean).join(' • ')}
+                          {[sp.designation, sp.company].filter(Boolean).join(' â€¢ ')}
                         </p>
                       )}
                     </div>
@@ -698,7 +698,7 @@ export default function SessionDetailScreen() {
               type="button"
               onClick={submitQuestion}
               disabled={submitting}
-              className="w-full mt-3 rounded-lg bg-[#0000c8] text-white py-3 font-semibold disabled:opacity-50"
+              className="w-full mt-3 rounded-lg bg-[#111827] text-white py-3 font-semibold disabled:opacity-50"
             >
               {submitting ? 'Sending...' : 'Send question'}
             </button>
@@ -747,7 +747,7 @@ export default function SessionDetailScreen() {
               type="button"
               onClick={submitFeedback}
               disabled={submitting}
-              className="w-full mt-3 rounded-lg bg-[#0000c8] text-white py-3 font-semibold disabled:opacity-50"
+              className="w-full mt-3 rounded-lg bg-[#111827] text-white py-3 font-semibold disabled:opacity-50"
             >
               {submitting ? 'Sending...' : 'Submit feedback'}
             </button>
@@ -799,7 +799,7 @@ export default function SessionDetailScreen() {
               type="button"
               onClick={saveLiveStatus}
               disabled={submitting}
-              className="w-full rounded-lg bg-[#0000c8] text-white py-3 font-semibold disabled:opacity-50"
+              className="w-full rounded-lg bg-[#111827] text-white py-3 font-semibold disabled:opacity-50"
             >
               {submitting ? 'Saving...' : 'Save Live Settings'}
             </button>

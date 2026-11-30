@@ -1,8 +1,8 @@
-/* ============================================================================
+﻿/* ============================================================================
    BOTTOM-NAVIGATION.CSS - Navigation Styling
    ============================================================================
    Purpose: Mobile bottom nav + Desktop top nav responsive styles
-   Status: Production-Ready ✅
+   Status: Production-Ready âœ…
 */
 
 /* ============================================================================
@@ -62,7 +62,7 @@
 
 /* Active Tab State */
 .bottom-navigation .nav-tab.active {
-  color: #0066ff;
+  color: #111827;
   background: rgba(0, 102, 255, 0.08);
 }
 
@@ -129,7 +129,7 @@ body.has-bottom-nav {
   .brand-name {
     font-size: 24px;
     font-weight: 700;
-    color: #0066ff;
+    color: #111827;
     font-family: 'Space Grotesk', sans-serif;
     letter-spacing: -0.5px;
   }
@@ -170,15 +170,15 @@ body.has-bottom-nav {
 
   /* Hover Effect */
   .top-navigation .nav-tab:hover {
-    color: #0066ff;
+    color: #111827;
     background: rgba(0, 102, 255, 0.08);
   }
 
   /* Active Tab State */
   .top-navigation .nav-tab.active {
-    color: #0066ff;
+    color: #111827;
     background: rgba(0, 102, 255, 0.1);
-    border-bottom: 3px solid #0066ff;
+    border-bottom: 3px solid #111827;
     padding-bottom: 5px;
   }
 
@@ -306,7 +306,7 @@ body.has-bottom-nav {
    ============================================================================ */
 
 .nav-tab:focus-visible {
-  outline: 2px solid #0066ff;
+  outline: 2px solid #111827;
   outline-offset: 2px;
 }
 
@@ -317,7 +317,7 @@ body.has-bottom-nav {
   }
 
   .nav-tab.active {
-    border-color: #0066ff;
+    border-color: #111827;
   }
 }
 

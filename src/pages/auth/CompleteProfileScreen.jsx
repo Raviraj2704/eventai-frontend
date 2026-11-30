@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Onboarding & Profile Completion Screen (Item 19)
 // ============================================================================
 // File: src/pages/auth/CompleteProfileScreen.jsx
@@ -34,7 +34,7 @@ const WELCOME_SLIDES = [
     icon: Users,
     title: 'Smart AI Networking',
     description:
-      'Connect with fellow attendees, speakers, and sponsors who share your industry and interests—and schedule 1-on-1 meetings.'
+      'Connect with fellow attendees, speakers, and sponsors who share your industry and interestsâ€”and schedule 1-on-1 meetings.'
   },
   {
     icon: Award,
@@ -116,7 +116,7 @@ const CompleteProfileScreen = () => {
       <div>
         <div className="flex items-center justify-between mb-6">
           <span className="text-[12px] font-bold uppercase tracking-wider text-slate-400">
-            {step === 1 ? `Welcome (${slideIndex + 1}/3)` : 'Step 2 of 2 • Your Profile'}
+            {step === 1 ? `Welcome (${slideIndex + 1}/3)` : 'Step 2 of 2 â€¢ Your Profile'}
           </span>
           <button
             type="button"
@@ -135,7 +135,7 @@ const CompleteProfileScreen = () => {
               <div
                 key={idx}
                 className={`h-1.5 rounded-full transition-colors ${
-                  active ? 'bg-[#0000c8]' : 'bg-slate-100'
+                  active ? 'bg-[#111827]' : 'bg-slate-100'
                 }`}
               />
             );
@@ -147,7 +147,7 @@ const CompleteProfileScreen = () => {
       {step === 1 ? (
         <div className="flex-1 flex flex-col justify-center">
           <div className="bg-slate-50 border border-slate-100 rounded-[24px] p-5 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center mx-auto mb-6 text-[#0000c8]">
+            <div className="w-16 h-16 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center mx-auto mb-6 text-[#111827]">
               <CurrentIcon size={32} />
             </div>
 
@@ -165,7 +165,7 @@ const CompleteProfileScreen = () => {
         <div className="flex-1">
           <div className="mb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 border border-slate-100 text-[12px] font-semibold text-slate-600 mb-3">
-              <CheckCircle2 size={14} className="text-[#0000c8]" />
+              <CheckCircle2 size={14} className="text-[#111827]" />
               Account Ready
             </div>
             <h1 className="text-[24px] font-extrabold text-slate-900 tracking-tight mb-1">
@@ -190,7 +190,7 @@ const CompleteProfileScreen = () => {
                   value={formData.designation}
                   onChange={handleChange}
                   placeholder="e.g., AI Engineer, Student, Founder"
-                  className="w-full pl-10 pr-4 py-3 rounded-[14px] bg-slate-50 border border-slate-200 text-[14px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0000c8] focus:outline-none transition-colors"
+                  className="w-full pl-10 pr-4 py-3 rounded-[14px] bg-slate-50 border border-slate-200 text-[14px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#111827] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -208,7 +208,7 @@ const CompleteProfileScreen = () => {
                   value={formData.company}
                   onChange={handleChange}
                   placeholder="e.g., Acme Corp or JBIT"
-                  className="w-full pl-10 pr-4 py-3 rounded-[14px] bg-slate-50 border border-slate-200 text-[14px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0000c8] focus:outline-none transition-colors"
+                  className="w-full pl-10 pr-4 py-3 rounded-[14px] bg-slate-50 border border-slate-200 text-[14px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#111827] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -226,7 +226,7 @@ const CompleteProfileScreen = () => {
                   value={formData.location}
                   onChange={handleChange}
                   placeholder="e.g., Hyderabad, India"
-                  className="w-full pl-10 pr-4 py-3 rounded-[14px] bg-slate-50 border border-slate-200 text-[14px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0000c8] focus:outline-none transition-colors"
+                  className="w-full pl-10 pr-4 py-3 rounded-[14px] bg-slate-50 border border-slate-200 text-[14px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#111827] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -245,7 +245,7 @@ const CompleteProfileScreen = () => {
                   placeholder="What are you excited to learn or build?"
                   rows="3"
                   maxLength="500"
-                  className="w-full pl-10 pr-4 py-3 rounded-[14px] bg-slate-50 border border-slate-200 text-[14px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0000c8] focus:outline-none transition-colors resize-none"
+                  className="w-full pl-10 pr-4 py-3 rounded-[14px] bg-slate-50 border border-slate-200 text-[14px] text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#111827] focus:outline-none transition-colors resize-none"
                 />
               </div>
               <p className="text-[11px] font-medium text-slate-400 mt-1 text-right">
@@ -262,7 +262,7 @@ const CompleteProfileScreen = () => {
           <button
             type="button"
             onClick={handleNextSlide}
-            className="w-full py-3 rounded-[14px] bg-[#0000c8] text-white text-[15px] font-bold hover:bg-blue-900 transition-colors flex items-center justify-center gap-2 shadow-sm"
+            className="w-full py-3 rounded-[14px] bg-[#111827] text-white text-[15px] font-bold hover:bg-blue-900 transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
             {slideIndex < WELCOME_SLIDES.length - 1 ? 'Next' : 'Set Up Profile'}
             <ArrowRight size={18} />
@@ -281,7 +281,7 @@ const CompleteProfileScreen = () => {
               type="submit"
               form="onboarding-profile-form"
               disabled={loading}
-              className="flex-1 py-3 rounded-[14px] bg-[#0000c8] text-white text-[14px] font-bold hover:bg-blue-900 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
+              className="flex-1 py-3 rounded-[14px] bg-[#111827] text-white text-[14px] font-bold hover:bg-blue-900 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm"
             >
               {loading ? 'Saving...' : 'Finish & Enter'}
               {!loading && <ArrowRight size={18} />}

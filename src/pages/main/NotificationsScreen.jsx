@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // NotificationsScreen.jsx
 // File: frontend/src/pages/main/NotificationsScreen.jsx
 // Route: /notifications
@@ -152,17 +152,17 @@ export default function NotificationsScreen() {
         <button
           onClick={() => setTab('general')}
           className={`flex-1 py-3 text-[15px] font-semibold transition-all relative ${
-            tab === 'general' ? 'text-[#0000c8]' : 'text-gray-500'
+            tab === 'general' ? 'text-[#111827]' : 'text-gray-500'
           }`}
         >
           General
-          {tab === 'general' && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0000c8]" />}
+          {tab === 'general' && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#111827]" />}
         </button>
 
         <button
           onClick={() => setTab('personal')}
           className={`flex-1 py-3 text-[15px] font-semibold transition-all relative flex items-center justify-center gap-2 ${
-            tab === 'personal' ? 'text-[#0000c8]' : 'text-gray-500'
+            tab === 'personal' ? 'text-[#111827]' : 'text-gray-500'
           }`}
         >
           Personal
@@ -171,7 +171,7 @@ export default function NotificationsScreen() {
               {unreadCount}
             </span>
           )}
-          {tab === 'personal' && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0000c8]" />}
+          {tab === 'personal' && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#111827]" />}
         </button>
       </div>
 
@@ -195,7 +195,7 @@ export default function NotificationsScreen() {
                     key={item.id}
                     onClick={() => markRead(item)}
                     className={`border rounded-xl p-4 shadow-sm ${
-                      item.isRead ? 'border-gray-200 bg-gray-50/50' : 'border-[#0000c8]/30 bg-white'
+                      item.isRead ? 'border-gray-200 bg-gray-50/50' : 'border-[#111827]/30 bg-white'
                     }`}
                   >
                     <span className="text-gray-400 text-xs font-medium block mb-1">{timeLabel(item.created_at)}</span>
@@ -208,7 +208,7 @@ export default function NotificationsScreen() {
                           markRead(item);
                           openLink(item);
                         }}
-                        className="text-[#0000c8] text-xs font-semibold hover:underline"
+                        className="text-[#111827] text-xs font-semibold hover:underline"
                       >
                         Know More
                       </button>

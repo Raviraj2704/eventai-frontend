@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Reset Password Screen (Enterprise White Design)
 // File: src/pages/auth/ResetPasswordScreen.jsx
 // ============================================================================
@@ -27,7 +27,7 @@ export default function ResetPasswordScreen() {
       <div className="min-h-screen bg-white max-w-[430px] mx-auto flex flex-col justify-center items-center p-8 text-center font-sans">
         <h2 className="text-[20px] font-bold text-slate-900 mb-2">Invalid Link</h2>
         <p className="text-slate-500 mb-6">This password reset link is invalid or missing a security token.</p>
-        <button onClick={() => navigate('/login')} className="w-full rounded-[14px] bg-[#0000c8] text-white py-3.5 text-[15px] font-bold">Back to Login</button>
+        <button onClick={() => navigate('/login')} className="w-full rounded-[14px] bg-[#111827] text-white py-3.5 text-[15px] font-bold">Back to Login</button>
       </div>
     );
   }
@@ -50,18 +50,18 @@ export default function ResetPasswordScreen() {
     }
   };
 
-  const inputClass = 'w-full rounded-[14px] border border-slate-200 bg-slate-50 pl-11 pr-4 py-3.5 text-[15px] font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8] transition-all';
+  const inputClass = 'w-full rounded-[14px] border border-slate-200 bg-slate-50 pl-11 pr-4 py-3.5 text-[15px] font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827] transition-all';
 
   return (
     <div className="min-h-screen bg-white max-w-[430px] mx-auto flex flex-col font-sans relative overflow-hidden">
       {/* Background Graphic Accents */}
-      <div className="absolute top-0 right-0 w-[250px] h-[250px] bg-[#0000c8] rounded-full blur-[100px] opacity-[0.07] -translate-y-1/2 translate-x-1/2"></div>
+      <div className="absolute top-0 right-0 w-[250px] h-[250px] bg-[#111827] rounded-full blur-[100px] opacity-[0.07] -translate-y-1/2 translate-x-1/2"></div>
       
       <div className="flex-1 flex flex-col justify-center px-8 relative z-10 -mt-10">
         <div className="flex flex-col items-center mb-8">
           <div className="flex -space-x-2 mb-3">
             <Sparkles className="text-rose-500 fill-rose-500" size={28} />
-            <Sparkles className="text-[#0000c8] fill-[#0000c8] mt-2" size={20} />
+            <Sparkles className="text-[#111827] fill-[#111827] mt-2" size={20} />
           </div>
           <h1 className="text-[28px] font-black text-slate-900 tracking-tight leading-none mb-2">EVENT AI</h1>
           <p className="text-[14px] font-bold text-slate-400">Create new password</p>
@@ -89,7 +89,7 @@ export default function ResetPasswordScreen() {
               </button>
             </div>
 
-            <button type="submit" disabled={isSubmitting} className="w-full rounded-[14px] bg-[#0000c8] text-white py-3.5 text-[15px] font-bold shadow-md shadow-blue-900/10 hover:bg-blue-800 transition disabled:opacity-70 mt-2">
+            <button type="submit" disabled={isSubmitting} className="w-full rounded-[14px] bg-[#111827] text-white py-3.5 text-[15px] font-bold shadow-md shadow-blue-900/10 hover:bg-blue-800 transition disabled:opacity-70 mt-2">
               {isSubmitting ? 'Saving...' : 'Reset Password'}
             </button>
           </form>

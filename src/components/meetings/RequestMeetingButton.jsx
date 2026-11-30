@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // RequestMeetingButton
 // File: src/components/meetings/RequestMeetingButton.jsx
 // Usage: <RequestMeetingButton personId={id} personName={name} />
@@ -94,7 +94,7 @@ export default function RequestMeetingButton({ personId, personName, onCreated }
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#0000c8] text-white py-3.5 text-[14px] font-bold shadow-md hover:bg-blue-800 transition"
+        className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#111827] text-white py-3.5 text-[14px] font-bold shadow-md hover:bg-blue-800 transition"
       >
         <CalendarPlus size={16} /> Request meeting
       </button>
@@ -122,7 +122,7 @@ export default function RequestMeetingButton({ personId, personName, onCreated }
                 onChange={(e) => setTitle(e.target.value)}
                 maxLength={200}
                 placeholder="e.g. Discuss EventAI partnership"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8]"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827]"
               />
             </div>
 
@@ -134,7 +134,7 @@ export default function RequestMeetingButton({ personId, personName, onCreated }
                   min={todayLocal()}
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-3 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8]"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-3 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827]"
                 />
               </div>
               <div>
@@ -143,7 +143,7 @@ export default function RequestMeetingButton({ personId, personName, onCreated }
                   type="time"
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 px-3 py-3 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8]"
+                  className="w-full rounded-xl border border-slate-200 px-3 py-3 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827]"
                 />
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function RequestMeetingButton({ personId, personName, onCreated }
                     onClick={() => setDuration(d.value)}
                     className={`rounded-xl border-2 py-3 text-[13px] font-bold transition ${
                       duration === d.value
-                        ? 'border-[#0000c8] text-[#0000c8]'
+                        ? 'border-[#111827] text-[#111827]'
                         : 'border-slate-200 text-slate-700'
                     }`}
                   >
@@ -175,7 +175,7 @@ export default function RequestMeetingButton({ personId, personName, onCreated }
                 onChange={(e) => setLocation(e.target.value)}
                 maxLength={255}
                 placeholder="In Person, or e.g. Table 4"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8]"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827]"
               />
             </div>
 
@@ -187,14 +187,14 @@ export default function RequestMeetingButton({ personId, personName, onCreated }
                 maxLength={1000}
                 rows={3}
                 placeholder="Type here"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-[14px] resize-none focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8]"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-[14px] resize-none focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827]"
               />
             </div>
 
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-2xl bg-[#0000c8] text-white py-4 text-[15px] font-bold shadow-lg hover:bg-blue-800 transition disabled:opacity-70"
+              className="w-full rounded-2xl bg-[#111827] text-white py-4 text-[15px] font-bold shadow-lg hover:bg-blue-800 transition disabled:opacity-70"
             >
               {saving ? 'Sending...' : 'Send request'}
             </button>

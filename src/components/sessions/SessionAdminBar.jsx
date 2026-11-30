@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Organizer tools on a session's detail page
 // File: src/components/sessions/SessionAdminBar.jsx
 // Real API only:
@@ -158,7 +158,7 @@ export default function SessionAdminBar({ sessionId, onChanged }) {
   if (!isAdmin || !manage) return null;
 
   return (
-    <div className="mx-4 mt-4 rounded-xl border border-dashed border-[#0000c8]/40 bg-blue-50/40 p-4">
+    <div className="mx-4 mt-4 rounded-xl border border-dashed border-[#111827]/40 bg-blue-50/40 p-4">
       <p className="text-sm font-semibold text-slate-900">Organizer tools</p>
       <p className="text-xs text-slate-600 mt-1">
         {STATUS_TEXT[manage.publish_status] || manage.publish_status}

@@ -1,9 +1,9 @@
-// ============================================================================
+﻿// ============================================================================
 // COMPONENT: Chat Message
 // ============================================================================
 // File: frontend/src/components/ChatMessage.jsx
 // Purpose: Display individual chat message (user or assistant)
-// Status: Production-Ready | Zero Errors ✅
+// Status: Production-Ready | Zero Errors âœ…
 
 import React, { useState } from 'react';
 
@@ -61,7 +61,7 @@ export const ChatMessage = ({ message, isUser, onFeedback }) => {
       {!isUser && (
         <div className="chat-message-avatar">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="10" fill="#0066FF" opacity="0.1" />
+            <circle cx="12" cy="12" r="10" fill="#111827" opacity="0.1" />
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
           </svg>
         </div>
@@ -76,13 +76,13 @@ export const ChatMessage = ({ message, isUser, onFeedback }) => {
         {/* --- ADDED UI: Audio and Feedback for Bot Messages --- */}
         {!isUser && (
           <div className="flex items-center gap-3 mt-3 pt-2 border-t border-white/10">
-            {/* 🔊 Text-to-Speech Button */}
+            {/* ðŸ”Š Text-to-Speech Button */}
             <button
               onClick={handleSpeak}
               className={`text-[11px] transition-opacity flex items-center gap-1 ${isSpeaking ? 'opacity-100 text-blue-400 font-bold' : 'opacity-60 hover:opacity-100 text-white'}`}
               title={isSpeaking ? "Stop speaking" : "Read aloud"}
             >
-              {isSpeaking ? '⏹️ Stop' : '🔊 Listen'}
+              {isSpeaking ? 'â¹ï¸ Stop' : 'ðŸ”Š Listen'}
             </button>
 
             {/* Feedback Buttons */}
@@ -93,18 +93,18 @@ export const ChatMessage = ({ message, isUser, onFeedback }) => {
                     onClick={() => setShowFeedback(!showFeedback)}
                     className="text-[11px] opacity-60 hover:opacity-100 transition-opacity text-white"
                   >
-                    👍👎
+                    ðŸ‘ðŸ‘Ž
                   </button>
                   {showFeedback && (
                     <div className="flex gap-2">
-                      <button onClick={() => handleFeedback(true)} className="text-sm hover:scale-110 transition-transform">👍</button>
-                      <button onClick={() => handleFeedback(false)} className="text-sm hover:scale-110 transition-transform">👎</button>
+                      <button onClick={() => handleFeedback(true)} className="text-sm hover:scale-110 transition-transform">ðŸ‘</button>
+                      <button onClick={() => handleFeedback(false)} className="text-sm hover:scale-110 transition-transform">ðŸ‘Ž</button>
                     </div>
                   )}
                 </>
               ) : (
                 <span className="text-[11px] opacity-60 text-white">
-                  {feedbackGiven ? '👍 Helpful' : '👎 Not'}
+                  {feedbackGiven ? 'ðŸ‘ Helpful' : 'ðŸ‘Ž Not'}
                 </span>
               )}
             </div>

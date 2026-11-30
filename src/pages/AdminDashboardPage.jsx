@@ -1,9 +1,9 @@
-// ============================================================================
+﻿// ============================================================================
 // FEATURE 23: PAGE 22 - ADMIN DASHBOARD SCREEN (FINAL PAGE)
 // ============================================================================
 // File: frontend/src/pages/AdminDashboardScreen.jsx
 // Purpose: Comprehensive admin dashboard for event management
-// Status: Production-Ready | Zero Errors ✅
+// Status: Production-Ready | Zero Errors âœ…
 
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -60,12 +60,12 @@ export const AdminDashboardScreen = () => {
       if (statsData.status === 'fulfilled' && statsData.value) {
         const data = statsData.value;
         const formattedStats = Array.isArray(data) ? data : [
-          { id: 'total-users', title: 'Total Users', value: data.total_users || '0', icon: '👥', trend: 'Real-time', trendDirection: 'neutral', color: '#0066ff' },
-          { id: 'event-attendance', title: 'Event Attendance', value: data.attendance || '0', icon: '🎤', trend: 'Real-time', trendDirection: 'neutral', color: '#10b981' },
-          { id: 'engagement-score', title: 'Avg Engagement', value: data.engagement || '0%', icon: '⭐', trend: 'Real-time', trendDirection: 'neutral', color: '#f59e0b' },
-          { id: 'revenue', title: 'Revenue', value: data.revenue ? `$${data.revenue}` : '$0', icon: '💰', trend: 'Real-time', trendDirection: 'neutral', color: '#8b5cf6' },
-          { id: 'sessions', title: 'Sessions Created', value: data.total_sessions || '0', icon: '📚', trend: 'Real-time', trendDirection: 'neutral', color: '#06b6d4' },
-          { id: 'speakers', title: 'Active Speakers', value: data.total_speakers || '0', icon: '🎤', trend: 'Real-time', trendDirection: 'neutral', color: '#ec4899' },
+          { id: 'total-users', title: 'Total Users', value: data.total_users || '0', icon: 'ðŸ‘¥', trend: 'Real-time', trendDirection: 'neutral', color: '#111827' },
+          { id: 'event-attendance', title: 'Event Attendance', value: data.attendance || '0', icon: 'ðŸŽ¤', trend: 'Real-time', trendDirection: 'neutral', color: '#10b981' },
+          { id: 'engagement-score', title: 'Avg Engagement', value: data.engagement || '0%', icon: 'â­', trend: 'Real-time', trendDirection: 'neutral', color: '#f59e0b' },
+          { id: 'revenue', title: 'Revenue', value: data.revenue ? `$${data.revenue}` : '$0', icon: 'ðŸ’°', trend: 'Real-time', trendDirection: 'neutral', color: '#8b5cf6' },
+          { id: 'sessions', title: 'Sessions Created', value: data.total_sessions || '0', icon: 'ðŸ“š', trend: 'Real-time', trendDirection: 'neutral', color: '#06b6d4' },
+          { id: 'speakers', title: 'Active Speakers', value: data.total_speakers || '0', icon: 'ðŸŽ¤', trend: 'Real-time', trendDirection: 'neutral', color: '#ec4899' },
         ];
         setAdminStats(formattedStats);
       } else {
@@ -96,12 +96,12 @@ export const AdminDashboardScreen = () => {
 
   // Safe fallback for stats if backend route is WIP
   const getDefaultStats = () => [
-    { id: 'total-users', title: 'Total Users', value: '0', icon: '👥', trend: 'Waiting for data', trendDirection: 'neutral', color: '#0066ff' },
-    { id: 'event-attendance', title: 'Event Attendance', value: '0', icon: '🎤', trend: 'Waiting for data', trendDirection: 'neutral', color: '#10b981' },
-    { id: 'engagement-score', title: 'Avg Engagement', value: '0%', icon: '⭐', trend: 'Waiting for data', trendDirection: 'neutral', color: '#f59e0b' },
-    { id: 'revenue', title: 'Revenue', value: '$0', icon: '💰', trend: 'Waiting for data', trendDirection: 'neutral', color: '#8b5cf6' },
-    { id: 'sessions', title: 'Sessions Created', value: '0', icon: '📚', trend: 'Waiting for data', trendDirection: 'neutral', color: '#06b6d4' },
-    { id: 'speakers', title: 'Active Speakers', value: '0', icon: '🎤', trend: 'Waiting for data', trendDirection: 'neutral', color: '#ec4899' },
+    { id: 'total-users', title: 'Total Users', value: '0', icon: 'ðŸ‘¥', trend: 'Waiting for data', trendDirection: 'neutral', color: '#111827' },
+    { id: 'event-attendance', title: 'Event Attendance', value: '0', icon: 'ðŸŽ¤', trend: 'Waiting for data', trendDirection: 'neutral', color: '#10b981' },
+    { id: 'engagement-score', title: 'Avg Engagement', value: '0%', icon: 'â­', trend: 'Waiting for data', trendDirection: 'neutral', color: '#f59e0b' },
+    { id: 'revenue', title: 'Revenue', value: '$0', icon: 'ðŸ’°', trend: 'Waiting for data', trendDirection: 'neutral', color: '#8b5cf6' },
+    { id: 'sessions', title: 'Sessions Created', value: '0', icon: 'ðŸ“š', trend: 'Waiting for data', trendDirection: 'neutral', color: '#06b6d4' },
+    { id: 'speakers', title: 'Active Speakers', value: '0', icon: 'ðŸŽ¤', trend: 'Waiting for data', trendDirection: 'neutral', color: '#ec4899' },
   ];
 
   // ============= HANDLE BACK =============
@@ -131,7 +131,7 @@ export const AdminDashboardScreen = () => {
         {/* Error Banner */}
         {error && (
           <div className="mb-6 bg-red-900/40 border border-red-500/50 text-red-200 px-4 py-3 rounded-lg flex justify-between items-center">
-            <span>⚠️ {error}</span>
+            <span>âš ï¸ {error}</span>
             <button onClick={loadDashboardData} className="underline hover:no-underline">Retry</button>
           </div>
         )}
@@ -155,10 +155,10 @@ export const AdminDashboardScreen = () => {
           </div>
           <div className="flex gap-3">
             <button className="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-sm font-semibold transition-colors">
-              🔔 Reports
+              ðŸ”” Reports
             </button>
             <button className="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg text-sm font-semibold transition-colors">
-              ⚙️ Settings
+              âš™ï¸ Settings
             </button>
           </div>
         </div>
@@ -181,11 +181,11 @@ export const AdminDashboardScreen = () => {
         {/* Navigation Tabs */}
         <div className="flex flex-nowrap overflow-x-auto gap-2 mb-8 pb-2 scrollbar-hide">
           {[
-            { id: 'overview', label: 'Overview', icon: '📊' },
-            { id: 'users', label: 'User Management', icon: '👥' },
-            { id: 'content', label: 'Content Moderation', icon: '🛡️' },
-            { id: 'settings', label: 'System Settings', icon: '⚙️' },
-            { id: 'reports', label: 'Reports & Logs', icon: '📋' },
+            { id: 'overview', label: 'Overview', icon: 'ðŸ“Š' },
+            { id: 'users', label: 'User Management', icon: 'ðŸ‘¥' },
+            { id: 'content', label: 'Content Moderation', icon: 'ðŸ›¡ï¸' },
+            { id: 'settings', label: 'System Settings', icon: 'âš™ï¸' },
+            { id: 'reports', label: 'Reports & Logs', icon: 'ðŸ“‹' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -209,13 +209,13 @@ export const AdminDashboardScreen = () => {
               
               {/* Recent Activity */}
               <div className="bg-slate-800 rounded-xl p-6 border border-slate-700 lg:col-span-2">
-                <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">📋 Recent Activity</h3>
+                <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">ðŸ“‹ Recent Activity</h3>
                 <div className="space-y-4">
                   {[
-                    { icon: '👥', text: 'New users registered', time: 'Recently' },
-                    { icon: '📊', text: 'System metrics updated', time: 'Recently' },
-                    { icon: '🚀', text: 'Sessions overview synced', time: 'Recently' },
-                    { icon: '🔔', text: 'Moderation queue checked', time: 'Recently' }
+                    { icon: 'ðŸ‘¥', text: 'New users registered', time: 'Recently' },
+                    { icon: 'ðŸ“Š', text: 'System metrics updated', time: 'Recently' },
+                    { icon: 'ðŸš€', text: 'Sessions overview synced', time: 'Recently' },
+                    { icon: 'ðŸ””', text: 'Moderation queue checked', time: 'Recently' }
                   ].map((activity, i) => (
                     <div key={i} className="flex items-start gap-4 p-3 hover:bg-slate-750 rounded-lg transition-colors bg-slate-900/50">
                       <span className="text-xl">{activity.icon}</span>
@@ -232,40 +232,40 @@ export const AdminDashboardScreen = () => {
               <div className="space-y-6">
                 {/* System Health */}
                 <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
-                  <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">🏥 System Health</h3>
+                  <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">ðŸ¥ System Health</h3>
                   <div className="space-y-4">
                     <div className="flex justify-between items-center">
                       <span className="text-slate-400 text-sm">Server Status</span>
-                      <span className="text-green-400 text-sm font-bold bg-green-400/10 px-2 py-1 rounded">🟢 Operational</span>
+                      <span className="text-green-400 text-sm font-bold bg-green-400/10 px-2 py-1 rounded">ðŸŸ¢ Operational</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-400 text-sm">Database</span>
-                      <span className="text-green-400 text-sm font-bold bg-green-400/10 px-2 py-1 rounded">🟢 Connected</span>
+                      <span className="text-green-400 text-sm font-bold bg-green-400/10 px-2 py-1 rounded">ðŸŸ¢ Connected</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-slate-400 text-sm">API Response</span>
-                      <span className="text-green-400 text-sm font-bold bg-green-400/10 px-2 py-1 rounded">🟢 Normal</span>
+                      <span className="text-green-400 text-sm font-bold bg-green-400/10 px-2 py-1 rounded">ðŸŸ¢ Normal</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Critical Alerts */}
                 <div className="bg-slate-800 rounded-xl p-6 border border-slate-700">
-                  <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">⚠️ Alerts</h3>
+                  <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">âš ï¸ Alerts</h3>
                   <div className="space-y-3">
                     {content.length > 0 ? (
                       <div className="flex items-center gap-3 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
-                        <span>⚠️</span>
+                        <span>âš ï¸</span>
                         <p className="text-yellow-200 text-sm">{content.length} items need moderation</p>
                       </div>
                     ) : (
                       <div className="flex items-center gap-3 p-3 bg-green-500/10 border border-green-500/20 rounded-lg">
-                        <span>✅</span>
+                        <span>âœ…</span>
                         <p className="text-green-200 text-sm">No pending content reviews</p>
                       </div>
                     )}
                     <div className="flex items-center gap-3 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-                      <span>ℹ️</span>
+                      <span>â„¹ï¸</span>
                       <p className="text-blue-200 text-sm">All systems running smoothly</p>
                     </div>
                   </div>
@@ -292,7 +292,7 @@ export const AdminDashboardScreen = () => {
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-xl font-bold text-white">Reports & Logs</h3>
                 <button className="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-semibold transition-colors">
-                  📥 Export All
+                  ðŸ“¥ Export All
                 </button>
               </div>
               <div className="space-y-3">
@@ -308,7 +308,7 @@ export const AdminDashboardScreen = () => {
                       <p className="text-sm text-slate-400 mt-1">Generated: {report.date}</p>
                     </div>
                     <button className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-blue-400 rounded-lg text-sm font-semibold transition-colors">
-                      📊 View
+                      ðŸ“Š View
                     </button>
                   </div>
                 ))}
@@ -323,3 +323,4 @@ export const AdminDashboardScreen = () => {
 };
 
 export default AdminDashboardScreen;
+

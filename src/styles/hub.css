@@ -1,8 +1,8 @@
-/* ============================================================================
+﻿/* ============================================================================
    HUB.CSS - Hub Features Grid Styling
    ============================================================================
    Purpose: Style 12 feature cards in 2-column responsive grid
-   Status: Production-Ready ✅
+   Status: Production-Ready âœ…
 */
 @import 'variables.css';
 
@@ -18,7 +18,7 @@
 
 /* ========== Hero Section ========== */
 .hub-hero {
-  background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+  background: linear-gradient(135deg, #111827 0%, #0052cc 100%);
   color: white;
   padding: 32px 24px;
   border-radius: 16px;
@@ -205,7 +205,7 @@
 }
 
 .stat-card:hover {
-  border-color: #0066ff;
+  border-color: #111827;
   box-shadow: 0 4px 12px rgba(0, 102, 255, 0.1);
 }
 
@@ -228,7 +228,7 @@
   font-size: 20px;
   font-weight: 700;
   margin: 0;
-  color: #0066ff;
+  color: #111827;
 }
 
 /* ============================================================================

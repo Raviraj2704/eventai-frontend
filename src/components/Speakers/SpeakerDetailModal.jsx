@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // COMPONENT: Speaker Detail Modal
 // ============================================================================
 // File: src/components/Speakers/SpeakerDetailModal.jsx
@@ -68,7 +68,7 @@ export const SpeakerDetailModal = ({
             <h4 className="text-[15px] font-bold text-slate-900 mb-2">Bio</h4>
             <p className="text-[13px] text-slate-600 leading-relaxed pr-2">
               {speaker.bio ? speaker.bio.substring(0, 150) : `${speaker.name} is a professional with years of experience across product, technology and analyst roles. He has around 8 years of experience...`}
-              <span className="text-[#0000c8] font-semibold ml-1 cursor-pointer hover:underline">Read more</span>
+              <span className="text-[#111827] font-semibold ml-1 cursor-pointer hover:underline">Read more</span>
             </p>
           </div>
 

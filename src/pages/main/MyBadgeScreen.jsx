@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // My Badge (My Code, Scan, My Contacts)
 // File: src/pages/main/MyBadgeScreen.jsx
 // ============================================================================
@@ -58,14 +58,14 @@ function MyCodeTab({ user }) {
     <div className="flex flex-col items-center gap-6 py-8 animate-in fade-in duration-300">
       <div className="rounded-3xl border border-slate-100 bg-white p-7 shadow-[0_8px_30px_rgb(0,0,0,0.06)] relative overflow-hidden">
         {/* Subtle decorative corners */}
-        <div className="absolute top-0 left-0 w-8 h-8 border-t-[5px] border-l-[5px] border-[#0000c8] rounded-tl-3xl"></div>
-        <div className="absolute bottom-0 right-0 w-8 h-8 border-b-[5px] border-r-[5px] border-[#0000c8] rounded-br-3xl"></div>
+        <div className="absolute top-0 left-0 w-8 h-8 border-t-[5px] border-l-[5px] border-[#111827] rounded-tl-3xl"></div>
+        <div className="absolute bottom-0 right-0 w-8 h-8 border-b-[5px] border-r-[5px] border-[#111827] rounded-br-3xl"></div>
         
         <QRCodeSVG value={`${QR_PREFIX}${user.id}`} size={220} level="M" />
       </div>
       <div className="text-center px-4">
         <p className="text-lg font-bold text-slate-900">{fullName(user)}</p>
-        {user.job_title && <p className="text-[14px] font-medium text-[#0000c8] mt-1">{user.job_title}</p>}
+        {user.job_title && <p className="text-[14px] font-medium text-[#111827] mt-1">{user.job_title}</p>}
         {user.company && <p className="text-[13px] text-slate-500 mt-0.5">{user.company}</p>}
       </div>
       <p className="text-[13px] text-slate-500 text-center px-10 leading-relaxed">
@@ -181,7 +181,7 @@ function ScanTab({ onFound }) {
       <button
         type="button"
         onClick={() => setManualOpen(true)}
-        className="w-full rounded-2xl bg-[#0000c8] text-white py-3.5 text-[15px] font-bold shadow-md hover:bg-blue-800 transition"
+        className="w-full rounded-2xl bg-[#111827] text-white py-3.5 text-[15px] font-bold shadow-md hover:bg-blue-800 transition"
       >
         Add Manually
       </button>
@@ -197,7 +197,7 @@ function ScanTab({ onFound }) {
               <X size={18} />
             </button>
             
-            <div className="w-12 h-12 bg-blue-50 text-[#0000c8] rounded-full flex items-center justify-center mb-4 mt-2">
+            <div className="w-12 h-12 bg-blue-50 text-[#111827] rounded-full flex items-center justify-center mb-4 mt-2">
               <QrCode size={24} />
             </div>
             
@@ -211,14 +211,14 @@ function ScanTab({ onFound }) {
                 value={manualValue}
                 onChange={(e) => setManualValue(e.target.value)}
                 placeholder="e.g. EVENTAI-USER:12"
-                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8] transition-all"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827] transition-all"
                 autoFocus
               />
             </div>
             
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#0000c8] text-white py-3.5 text-[14px] font-bold shadow-md hover:bg-blue-800 transition"
+              className="w-full rounded-xl bg-[#111827] text-white py-3.5 text-[14px] font-bold shadow-md hover:bg-blue-800 transition"
             >
               Submit Code
             </button>
@@ -272,7 +272,7 @@ function ScannedProfile({ user, onScanAgain }) {
           </div>
           <div className="flex flex-col min-w-0">
             <h3 className="text-[17px] font-bold text-slate-900 truncate">{fullName(user)}</h3>
-            {user.job_title && <p className="text-[13px] font-medium text-[#0000c8] truncate mt-0.5">{user.job_title}</p>}
+            {user.job_title && <p className="text-[13px] font-medium text-[#111827] truncate mt-0.5">{user.job_title}</p>}
             {user.company && <p className="text-[12px] text-slate-500 truncate mt-0.5">{user.company}</p>}
           </div>
         </div>
@@ -301,7 +301,7 @@ function ScannedProfile({ user, onScanAgain }) {
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Where did you meet? What did you discuss?"
             rows={3}
-            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8] transition-all resize-none shadow-sm"
+            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[13px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827] transition-all resize-none shadow-sm"
           />
         </div>
 
@@ -310,7 +310,7 @@ function ScannedProfile({ user, onScanAgain }) {
           type="button"
           onClick={saveContact}
           disabled={saving}
-          className="w-full rounded-xl bg-[#0000c8] text-white py-3.5 text-[15px] font-bold shadow-md hover:bg-blue-800 transition disabled:opacity-70 flex items-center justify-center gap-2"
+          className="w-full rounded-xl bg-[#111827] text-white py-3.5 text-[15px] font-bold shadow-md hover:bg-blue-800 transition disabled:opacity-70 flex items-center justify-center gap-2"
         >
           {saving ? 'Saving...' : 'Save Contact'}
         </button>
@@ -523,7 +523,7 @@ export default function MyBadgeScreen() {
               type="button" 
               onClick={() => { setTab(t.key); setScanned(null); }} 
               className={`pb-3 text-[15px] font-bold transition-colors ${
-                isActive ? 'text-[#0000c8]' : 'text-slate-400 hover:text-slate-600'
+                isActive ? 'text-[#111827]' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               {t.label}

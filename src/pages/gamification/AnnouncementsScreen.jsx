@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Announcements (same layout as Notifications)
 // General = announcements from /announcements
 // Personal = empty until a notifications API is connected
@@ -162,7 +162,7 @@ export default function AnnouncementsScreen() {
             type="button"
             onClick={() => setShowCreate(true)}
             aria-label="New announcement"
-            className="p-2 rounded-full bg-[#0000c8] text-white"
+            className="p-2 rounded-full bg-[#111827] text-white"
           >
             <Plus size={18} />
           </button>
@@ -175,7 +175,7 @@ export default function AnnouncementsScreen() {
           type="button"
           onClick={() => setTab('general')}
           className={`flex-1 py-3 text-sm font-medium ${
-            tab === 'general' ? 'text-[#0000c8] border-b-2 border-[#0000c8]' : 'text-slate-500'
+            tab === 'general' ? 'text-[#111827] border-b-2 border-[#111827]' : 'text-slate-500'
           }`}
         >
           General
@@ -184,7 +184,7 @@ export default function AnnouncementsScreen() {
           type="button"
           onClick={() => setTab('personal')}
           className={`flex-1 py-3 text-sm font-medium ${
-            tab === 'personal' ? 'text-[#0000c8] border-b-2 border-[#0000c8]' : 'text-slate-500'
+            tab === 'personal' ? 'text-[#111827] border-b-2 border-[#111827]' : 'text-slate-500'
           }`}
         >
           Personal
@@ -213,7 +213,7 @@ export default function AnnouncementsScreen() {
                       <button
                         type="button"
                         onClick={() => window.open(item.link, '_blank', 'noopener')}
-                        className="text-xs font-semibold text-[#0000c8] mt-3"
+                        className="text-xs font-semibold text-[#111827] mt-3"
                       >
                         Know More
                       </button>
@@ -260,7 +260,7 @@ export default function AnnouncementsScreen() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-xl bg-[#0000c8] text-white py-3 text-sm font-semibold disabled:opacity-60"
+              className="w-full rounded-xl bg-[#111827] text-white py-3 text-sm font-semibold disabled:opacity-60"
             >
               {saving ? 'Posting...' : 'Post Announcement'}
             </button>

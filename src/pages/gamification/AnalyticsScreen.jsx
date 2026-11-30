@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Analytics Screen
 // ============================================================================
 // File: src/pages/gamification/AnalyticsScreen.jsx
@@ -104,7 +104,7 @@ const AnalyticsScreen = () => {
     );
   }
 
-  const COLORS = ['#0000c8', '#3b82f6', '#10b981', '#f59e0b', '#64748b'];
+  const COLORS = ['#111827', '#3b82f6', '#10b981', '#f59e0b', '#64748b'];
   const isTopTen = (analytics?.current_rank || 1) <= 10;
 
   return (
@@ -133,7 +133,7 @@ const AnalyticsScreen = () => {
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-slate-50 border border-slate-100 rounded-[16px] p-4 col-span-2 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-white border border-slate-100 shadow-sm flex items-center justify-center text-[#0000c8]">
+                  <div className="w-10 h-10 rounded-full bg-white border border-slate-100 shadow-sm flex items-center justify-center text-[#111827]">
                     <TrendingUp size={20} />
                   </div>
                   <p className="text-[14px] font-semibold text-slate-700">Total Points</p>
@@ -202,9 +202,9 @@ const AnalyticsScreen = () => {
                   <Line
                     type="monotone"
                     dataKey="points"
-                    stroke="#0000c8"
+                    stroke="#111827"
                     strokeWidth={2.5}
-                    dot={{ fill: '#0000c8', r: 4 }}
+                    dot={{ fill: '#111827', r: 4 }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -227,7 +227,7 @@ const AnalyticsScreen = () => {
                       labelLine={false}
                       label={(entry) => `${entry.name}: ${entry.value}`}
                       outerRadius={80}
-                      fill="#0000c8"
+                      fill="#111827"
                       dataKey="value"
                     >
                       {chartData.activityDistribution.map((_, index) => (
@@ -265,7 +265,7 @@ const AnalyticsScreen = () => {
                       fontSize: '12px'
                     }}
                   />
-                  <Bar dataKey="engagement" fill="#0000c8" radius={[8, 8, 0, 0]} />
+                  <Bar dataKey="engagement" fill="#111827" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

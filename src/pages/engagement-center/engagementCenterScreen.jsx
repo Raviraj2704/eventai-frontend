@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Engagement Center (Polls, Leaderboard, Criteria, My Points)
 // File: src/pages/engagement-center/engagementCenterScreen.jsx
 // Backend: GET /points/leaderboard, GET /points/criteria, GET /points/me
@@ -44,7 +44,7 @@ function Podium({ top }) {
             key={entry.user_id}
             className={`flex flex-col items-center text-center rounded-[18px] relative transition-all ${
               isFirst
-                ? 'flex-[1.2] bg-[#0000c8] p-5 shadow-xl shadow-blue-900/20 z-10 -mt-6'
+                ? 'flex-[1.2] bg-[#111827] p-5 shadow-xl shadow-blue-900/20 z-10 -mt-6'
                 : 'flex-1 bg-white p-4 shadow-[0_2px_15px_rgb(0,0,0,0.06)] border border-slate-100 mb-2'
             }`}
           >
@@ -72,7 +72,7 @@ function Podium({ top }) {
             <p className={`text-[13px] font-medium truncate w-full mb-1 leading-tight ${isFirst ? 'text-white' : 'text-slate-600'}`}>
               {entry.name}
             </p>
-            <p className={`text-[18px] font-black ${isFirst ? 'text-white mt-1' : 'text-[#0000c8]'}`}>{entry.points}</p>
+            <p className={`text-[18px] font-black ${isFirst ? 'text-white mt-1' : 'text-[#111827]'}`}>{entry.points}</p>
           </div>
         );
       })}
@@ -84,7 +84,7 @@ function Podium({ top }) {
 function Row({ entry, mine }) {
   return (
     <div className="flex items-center gap-4 py-4 border-b border-slate-100">
-      <span className={`w-8 text-[16px] font-black ${mine ? 'text-[#0000c8]' : 'text-slate-800'}`}>#{entry.rank}</span>
+      <span className={`w-8 text-[16px] font-black ${mine ? 'text-[#111827]' : 'text-slate-800'}`}>#{entry.rank}</span>
       {entry.avatar_url ? (
         <img src={entry.avatar_url} alt={entry.name} className="w-12 h-12 rounded-full object-cover" />
       ) : (
@@ -93,11 +93,11 @@ function Row({ entry, mine }) {
         </div>
       )}
       <div className="flex-1 min-w-0">
-        <p className={`text-[15px] font-bold truncate ${mine ? 'text-[#0000c8]' : 'text-slate-800'}`}>
+        <p className={`text-[15px] font-bold truncate ${mine ? 'text-[#111827]' : 'text-slate-800'}`}>
           {mine ? 'You' : entry.name}
         </p>
       </div>
-      <p className={`text-[16px] font-black ${mine ? 'text-[#0000c8]' : 'text-slate-800'}`}>{entry.points}</p>
+      <p className={`text-[16px] font-black ${mine ? 'text-[#111827]' : 'text-slate-800'}`}>{entry.points}</p>
     </div>
   );
 }
@@ -116,7 +116,7 @@ function PointsList({ items, emptyText }) {
         >
           <span className="text-[15px] font-medium text-slate-700 flex-1 pr-4">{item.label}</span>
           <div className="bg-slate-50 border border-slate-100 rounded-[14px] px-4 py-2.5 min-w-[80px] flex flex-col items-center justify-center">
-            <span className="text-[16px] font-black text-[#0000c8] leading-none">{item.points}</span>
+            <span className="text-[16px] font-black text-[#111827] leading-none">{item.points}</span>
             <span className="text-[10px] font-bold text-slate-400 uppercase mt-1">Points</span>
           </div>
         </div>
@@ -186,10 +186,10 @@ export default function EngagementCenterScreen() {
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`pb-3 pt-3 text-[15px] relative ${active ? 'text-[#0000c8] font-bold' : 'text-slate-400 font-medium'}`}
+              className={`pb-3 pt-3 text-[15px] relative ${active ? 'text-[#111827] font-bold' : 'text-slate-400 font-medium'}`}
             >
               {t.label}
-              {active && <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#0000c8]" />}
+              {active && <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#111827]" />}
             </button>
           );
         })}

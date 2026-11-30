@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Feedback Screen (matches the reference video & new clean theme)
 // File: src/pages/main/FeedbackScreen.jsx
 // ============================================================================
@@ -10,7 +10,7 @@ import { ArrowLeft, Plus, Trash2, X, CheckCircle2, BarChart3 } from 'lucide-reac
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import apiClient from '../../config/apiClient';
 
-const EMOJIS = ['😡', '😕', '😐', '🙂', '😍'];
+const EMOJIS = ['ðŸ˜¡', 'ðŸ˜•', 'ðŸ˜', 'ðŸ™‚', 'ðŸ˜'];
 
 const getErrorMessage = (error, fallback) =>
   error?.data?.detail || error?.response?.data?.detail || error?.message || fallback;
@@ -40,7 +40,7 @@ function QuestionInput({ index, question, value, onChange }) {
             <span>{opt}</span>
             <span
               className={`w-5 h-5 rounded-[6px] border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
-                selected.includes(opt) ? 'bg-[#0000c8] border-[#0000c8] text-white' : 'border-slate-300'
+                selected.includes(opt) ? 'bg-[#111827] border-[#111827] text-white' : 'border-slate-300'
               }`}
             >
               {selected.includes(opt) && <CheckCircle2 size={14} />}
@@ -57,7 +57,7 @@ function QuestionInput({ index, question, value, onChange }) {
         <select
           value={selected}
           onChange={(e) => onChange(index, e.target.value)}
-          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-[15px] text-slate-800 focus:outline-none focus:border-[#0000c8] focus:ring-1 focus:ring-[#0000c8] appearance-none shadow-sm"
+          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-[15px] text-slate-800 focus:outline-none focus:border-[#111827] focus:ring-1 focus:ring-[#111827] appearance-none shadow-sm"
         >
           <option value="">Select an option</option>
           {question.options.map((opt) => (
@@ -83,7 +83,7 @@ function QuestionInput({ index, question, value, onChange }) {
               onClick={() => onChange(index, option)}
               aria-label={`Rate ${i + 1} of 5`}
               className={`w-12 h-12 rounded-xl text-2xl flex items-center justify-center border-2 transition-all ${
-                active ? 'border-[#0000c8] bg-white shadow-sm scale-110' : 'border-transparent bg-[#eef0f6] hover:bg-[#e4e6ef]'
+                active ? 'border-[#111827] bg-white shadow-sm scale-110' : 'border-transparent bg-[#eef0f6] hover:bg-[#e4e6ef]'
               }`}
             >
               {emoji}
@@ -107,10 +107,10 @@ function QuestionInput({ index, question, value, onChange }) {
           <span>{opt}</span>
           <span
             className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
-              selected === opt ? 'border-[#0000c8]' : 'border-slate-300'
+              selected === opt ? 'border-[#111827]' : 'border-slate-300'
             }`}
           >
-            {selected === opt && <span className="w-2.5 h-2.5 rounded-full bg-[#0000c8]" />}
+            {selected === opt && <span className="w-2.5 h-2.5 rounded-full bg-[#111827]" />}
           </span>
         </button>
       ))}
@@ -173,7 +173,7 @@ function AttendeeForm({ form, onSubmitted }) {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-full bg-[#0000c8] text-white py-3.5 font-bold text-[15px] shadow-md disabled:opacity-50 mt-4 active:scale-[0.98] transition-transform"
+        className="w-full rounded-full bg-[#111827] text-white py-3.5 font-bold text-[15px] shadow-md disabled:opacity-50 mt-4 active:scale-[0.98] transition-transform"
       >
         {submitting ? 'Sending...' : 'Submit feedback'}
       </button>
@@ -244,7 +244,7 @@ function CreateFormSheet({ onClose, onCreated }) {
   };
 
   const inputClass =
-    'w-full px-4 py-3 bg-[#f8f9fc] border border-slate-200 rounded-xl text-[14px] text-slate-800 focus:outline-none focus:border-[#0000c8] focus:bg-white transition-colors';
+    'w-full px-4 py-3 bg-[#f8f9fc] border border-slate-200 rounded-xl text-[14px] text-slate-800 focus:outline-none focus:border-[#111827] focus:bg-white transition-colors';
 
   return (
     <div className="fixed inset-0 bg-black/50 z-[60] flex items-end justify-center" onClick={onClose}>
@@ -315,21 +315,21 @@ function CreateFormSheet({ onClose, onCreated }) {
                   type="checkbox"
                   checked={q.required}
                   onChange={(e) => updateQuestion(index, { required: e.target.checked })}
-                  className="w-4 h-4 rounded text-[#0000c8] border-slate-300 focus:ring-[#0000c8]"
+                  className="w-4 h-4 rounded text-[#111827] border-slate-300 focus:ring-[#111827]"
                 />
                 Required field
               </label>
             </div>
           ))}
 
-          <button type="button" onClick={addQuestion} className="w-full py-3 text-[14px] font-bold text-[#0000c8] bg-indigo-50 rounded-xl hover:bg-indigo-100 transition-colors">
+          <button type="button" onClick={addQuestion} className="w-full py-3 text-[14px] font-bold text-[#111827] bg-indigo-50 rounded-xl hover:bg-indigo-100 transition-colors">
             + Add another question
           </button>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-full bg-[#0000c8] text-white py-3.5 font-bold shadow-md disabled:opacity-50 active:scale-[0.98] transition-transform mt-4"
+            className="w-full rounded-full bg-[#111827] text-white py-3.5 font-bold shadow-md disabled:opacity-50 active:scale-[0.98] transition-transform mt-4"
           >
             {saving ? 'Saving...' : 'Save as draft'}
           </button>
@@ -348,7 +348,7 @@ function AdminPanel({ forms, onCreate, onPublish, onClose, onResults, busyId }) 
       <button
         type="button"
         onClick={onCreate}
-        className="w-full flex items-center justify-center gap-2 rounded-full bg-[#0000c8] text-white py-3.5 font-bold text-[15px] shadow-md active:scale-[0.98] transition-transform"
+        className="w-full flex items-center justify-center gap-2 rounded-full bg-[#111827] text-white py-3.5 font-bold text-[15px] shadow-md active:scale-[0.98] transition-transform"
       >
         <Plus size={18} strokeWidth={2.5} />
         Create feedback form
@@ -362,7 +362,7 @@ function AdminPanel({ forms, onCreate, onPublish, onClose, onResults, busyId }) 
             <div className="min-w-0">
               <p className="text-[16px] font-bold text-slate-900">{form.title}</p>
               <p className="text-[13px] text-slate-500 mt-1 font-medium">
-                {form.questions.length} questions <span className="mx-1.5 text-slate-300">•</span>
+                {form.questions.length} questions <span className="mx-1.5 text-slate-300">â€¢</span>
                 <span className={form.status === 'published' ? 'text-emerald-600' : form.status === 'closed' ? 'text-rose-500' : 'text-slate-500'}>
                   {form.status === 'published' ? 'Open to attendees' : form.status === 'closed' ? 'Closed' : 'Draft'}
                 </span>
@@ -449,7 +449,7 @@ function ResultsSheet({ formId, onClose }) {
           {!loading && data && (
             <>
               <div className="bg-[#f8f9fc] rounded-[16px] p-4 text-center border border-slate-100">
-                <p className="text-[24px] font-black text-[#0000c8]">{data.total_responses}</p>
+                <p className="text-[24px] font-black text-[#111827]">{data.total_responses}</p>
                 <p className="text-[13px] font-bold text-slate-500 uppercase tracking-wider mt-0.5">
                   Total {data.total_responses === 1 ? 'Response' : 'Responses'}
                 </p>

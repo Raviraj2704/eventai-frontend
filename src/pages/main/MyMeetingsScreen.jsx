@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // My Meetings (Confirmed, Invites) - ADOBE XD EXACT MATCH
 // File: src/pages/main/MyMeetingsScreen.jsx
 // ============================================================================
@@ -484,12 +484,12 @@ export default function MyMeetingsScreen() {
                 setFilterDropdownOpen(false);
               }}
               className={`flex-1 text-center py-3.5 text-[15px] font-semibold transition-all relative ${
-                isActive ? 'text-[#0000c8]' : 'text-slate-400 hover:text-slate-600'
+                isActive ? 'text-[#111827]' : 'text-slate-400 hover:text-slate-600'
               }`}
             >
               {t.label}
               {isActive && (
-                <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#0000c8]" />
+                <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#111827]" />
               )}
             </button>
           );
@@ -533,7 +533,7 @@ export default function MyMeetingsScreen() {
                     }}
                     className={`w-full text-left px-4 py-2 text-[13px] font-medium transition ${
                       statusFilter === opt.key
-                        ? 'text-[#0000c8] bg-blue-50/50 font-semibold'
+                        ? 'text-[#111827] bg-blue-50/50 font-semibold'
                         : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -599,7 +599,7 @@ export default function MyMeetingsScreen() {
                     'Meeting cancelled successfully'
                   );
                 }}
-                className="flex-1 rounded-xl bg-[#0000c8] text-white py-3 text-[14px] font-semibold shadow-md hover:bg-blue-800"
+                className="flex-1 rounded-xl bg-[#111827] text-white py-3 text-[14px] font-semibold shadow-md hover:bg-blue-800"
               >
                 Yes, Cancel
               </button>
@@ -643,7 +643,7 @@ export default function MyMeetingsScreen() {
                     'Meeting Accepted successfully'
                   );
                 }}
-                className="flex-1 rounded-xl bg-[#0000c8] text-white py-3 text-[14px] font-semibold shadow-md hover:bg-blue-800"
+                className="flex-1 rounded-xl bg-[#111827] text-white py-3 text-[14px] font-semibold shadow-md hover:bg-blue-800"
               >
                 Yes, Accept
               </button>
@@ -712,7 +712,7 @@ export default function MyMeetingsScreen() {
                       required
                       value={rescheduleDate}
                       onChange={(e) => setRescheduleDate(e.target.value)}
-                      className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-[14px] font-medium text-slate-800 focus:outline-none focus:border-[#0000c8]"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-[14px] font-medium text-slate-800 focus:outline-none focus:border-[#111827]"
                     />
                   </div>
                 </div>
@@ -767,7 +767,7 @@ export default function MyMeetingsScreen() {
                       onChange={(e) => setRescheduleNotes(e.target.value)}
                       placeholder="Type here"
                       rows={3}
-                      className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-[14px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#0000c8] resize-none"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3.5 text-[14px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#111827] resize-none"
                     />
                   </div>
                 </div>
@@ -778,7 +778,7 @@ export default function MyMeetingsScreen() {
               type="submit"
               form="reschedule-form"
               disabled={busyId === rescheduling.id}
-              className="w-full rounded-xl bg-[#0000c8] text-white py-4 text-[15px] font-semibold shadow-md hover:bg-blue-800 transition disabled:opacity-70"
+              className="w-full rounded-xl bg-[#111827] text-white py-4 text-[15px] font-semibold shadow-md hover:bg-blue-800 transition disabled:opacity-70"
             >
               {busyId === rescheduling.id ? 'Confirming...' : 'Confirm Meeting'}
             </button>
@@ -802,7 +802,7 @@ export default function MyMeetingsScreen() {
             <button
               type="button"
               onClick={() => setSuccessModal(null)}
-              className="min-w-[140px] px-8 rounded-xl bg-[#0000c8] text-white py-3 text-[15px] font-semibold shadow-md hover:bg-blue-800 transition"
+              className="min-w-[140px] px-8 rounded-xl bg-[#111827] text-white py-3 text-[15px] font-semibold shadow-md hover:bg-blue-800 transition"
             >
               {successModal.type === 'reschedule' ? 'My Meetings' : 'Okay'}
             </button>

@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // My Contacts (Contacts, Requests, Blocked)
 // File: src/pages/main/MyContactsScreen.jsx
 // Route: /my-contacts
@@ -39,7 +39,7 @@ function Avatar({ src, name }) {
 
 const tabClass = (active) =>
   `flex-1 rounded-xl py-2.5 text-sm font-semibold border ${
-    active ? 'bg-[#0000c8] text-white border-[#0000c8]' : 'border-slate-300 text-slate-800'
+    active ? 'bg-[#111827] text-white border-[#111827]' : 'border-slate-300 text-slate-800'
   }`;
 
 export default function MyContactsScreen() {
@@ -128,7 +128,7 @@ export default function MyContactsScreen() {
             type="button"
             onClick={() => navigate('/networking')}
             aria-label={`Message ${c.name}`}
-            className="w-10 h-10 rounded-full bg-[#0000c8] text-white flex items-center justify-center"
+            className="w-10 h-10 rounded-full bg-[#111827] text-white flex items-center justify-center"
           >
             <MessageCircle size={16} />
           </button>
@@ -172,7 +172,7 @@ export default function MyContactsScreen() {
             type="button"
             onClick={() => respond(r, 'accept')}
             disabled={busyId === r.request_id}
-            className="flex-1 flex items-center justify-center gap-1 rounded-lg bg-[#0000c8] py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="flex-1 flex items-center justify-center gap-1 rounded-lg bg-[#111827] py-2 text-sm font-semibold text-white disabled:opacity-50"
           >
             <Check size={14} /> Accept
           </button>

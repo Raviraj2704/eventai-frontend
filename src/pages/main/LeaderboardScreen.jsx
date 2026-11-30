@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Leaderboard (Leaderboard, Criteria, My Points)
 // File: src/pages/main/LeaderboardScreen.jsx
 // Route: /leaderboard
@@ -39,7 +39,7 @@ function Podium({ entry, place }) {
   return (
     <div
       className={`flex-1 rounded-2xl overflow-hidden text-center ${
-        isFirst ? 'bg-[#0000c8] text-white shadow-lg -mt-6' : 'bg-slate-100 text-slate-900 border border-slate-200'
+        isFirst ? 'bg-[#111827] text-white shadow-lg -mt-6' : 'bg-slate-100 text-slate-900 border border-slate-200'
       }`}
     >
       <div className={`py-2 text-[15px] font-bold ${isFirst ? '' : 'bg-white'}`}>
@@ -54,7 +54,7 @@ function Podium({ entry, place }) {
       <div className="flex flex-col items-center px-2 pb-4 pt-2 gap-2">
         <Avatar url={entry.avatar_url} name={entry.name} size="w-[80px] h-[80px]" />
         <p className={`text-[13px] font-semibold ${isFirst ? 'text-white' : 'text-slate-800'}`}>{entry.name}</p>
-        <p className={`text-[20px] font-bold ${isFirst ? 'text-white' : 'text-[#0000c8]'}`}>{entry.points}</p>
+        <p className={`text-[20px] font-bold ${isFirst ? 'text-white' : 'text-[#111827]'}`}>{entry.points}</p>
       </div>
     </div>
   );
@@ -67,12 +67,12 @@ function Row({ entry, mine }) {
         mine ? 'bg-slate-100 rounded-2xl' : 'border-b border-slate-200'
       }`}
     >
-      <span className={`w-12 text-[17px] font-bold ${mine ? 'text-[#0000c8]' : 'text-slate-800'}`}>#{entry.rank}</span>
+      <span className={`w-12 text-[17px] font-bold ${mine ? 'text-[#111827]' : 'text-slate-800'}`}>#{entry.rank}</span>
       <Avatar url={entry.avatar_url} name={entry.name} />
-      <span className={`flex-1 text-[15px] font-medium ${mine ? 'text-[#0000c8]' : 'text-slate-800'}`}>
+      <span className={`flex-1 text-[15px] font-medium ${mine ? 'text-[#111827]' : 'text-slate-800'}`}>
         {mine ? 'You' : entry.name}
       </span>
-      <span className={`text-[17px] font-bold ${mine ? 'text-[#0000c8]' : 'text-slate-900'}`}>{entry.points}</span>
+      <span className={`text-[17px] font-bold ${mine ? 'text-[#111827]' : 'text-slate-900'}`}>{entry.points}</span>
     </div>
   );
 }
@@ -82,7 +82,7 @@ function PointsCard({ title, points }) {
     <div className="flex items-center justify-between py-5 border-b border-slate-200">
       <p className="text-[16px] text-slate-900 pr-4">{title}</p>
       <div className="min-w-[84px] text-center rounded-xl bg-slate-100 px-4 py-2">
-        <p className="text-[20px] font-bold text-[#0000c8] leading-tight">{points}</p>
+        <p className="text-[20px] font-bold text-[#111827] leading-tight">{points}</p>
         <p className="text-[12px] text-slate-500">Points</p>
       </div>
     </div>
@@ -154,7 +154,7 @@ function AwardSheet({ people, criteria, onClose, onDone }) {
                 type="button"
                 onClick={() => setCriteriaId(String(c.id))}
                 className={`w-full flex items-center justify-between rounded-xl border-2 px-4 py-3 text-left text-[14px] ${
-                  criteriaId === String(c.id) ? 'border-[#0000c8] text-[#0000c8]' : 'border-slate-200 text-slate-700'
+                  criteriaId === String(c.id) ? 'border-[#111827] text-[#111827]' : 'border-slate-200 text-slate-700'
                 }`}
               >
                 <span>{c.title}</span>
@@ -168,7 +168,7 @@ function AwardSheet({ people, criteria, onClose, onDone }) {
           type="button"
           onClick={submit}
           disabled={saving}
-          className="w-full rounded-2xl bg-[#0000c8] text-white py-4 text-[15px] font-bold shadow-lg hover:bg-blue-800 transition disabled:opacity-70"
+          className="w-full rounded-2xl bg-[#111827] text-white py-4 text-[15px] font-bold shadow-lg hover:bg-blue-800 transition disabled:opacity-70"
         >
           {saving ? 'Awarding...' : 'Award points'}
         </button>
@@ -233,7 +233,7 @@ export default function LeaderboardScreen() {
             key={t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className={`flex-1 text-[16px] font-bold pb-2 ${tab === t.key ? 'text-[#0000c8]' : 'text-slate-400'}`}
+            className={`flex-1 text-[16px] font-bold pb-2 ${tab === t.key ? 'text-[#111827]' : 'text-slate-400'}`}
           >
             {t.label}
           </button>
@@ -291,7 +291,7 @@ export default function LeaderboardScreen() {
         <button
           type="button"
           onClick={() => setAwardOpen(true)}
-          className="fixed bottom-24 right-5 z-40 flex items-center gap-2 rounded-full bg-[#0000c8] text-white px-5 py-3 text-[14px] font-bold shadow-lg"
+          className="fixed bottom-24 right-5 z-40 flex items-center gap-2 rounded-full bg-[#111827] text-white px-5 py-3 text-[14px] font-bold shadow-lg"
         >
           <Plus size={16} /> Award points
         </button>

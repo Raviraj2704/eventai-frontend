@@ -1,6 +1,6 @@
-// ============================================================================
+﻿// ============================================================================
 // FEATURE 18: PAGE 17 - ANALYTICS DASHBOARD & LEARNING PATHS 
-// Status: Production-Ready | Zero Errors ✅ | Fully Expanded UI
+// Status: Production-Ready | Zero Errors âœ… | Fully Expanded UI
 // ============================================================================
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -42,9 +42,9 @@ export const UserAnalyticsDashboard = () => {
 
   const fetchAnalytics = async () => {
     try {
-      // 🛑 BYPASS AXIOS CALLS TO PREVENT 401 ERRORS DURING UI DEVELOPMENT
+      // ðŸ›‘ BYPASS AXIOS CALLS TO PREVENT 401 ERRORS DURING UI DEVELOPMENT
       
-      // ✅ INJECT MOCK DATA FOR MAIN ANALYTICS
+      // âœ… INJECT MOCK DATA FOR MAIN ANALYTICS
       setAnalytics({ 
         name: "Test User", 
         points: 1250, 
@@ -101,7 +101,7 @@ export const UserAnalyticsDashboard = () => {
       });
 
       // ====================================================================
-      // 📊 GENERATING EXTENSIVE DATA FOR NEW CHART CONTAINERS
+      // ðŸ“Š GENERATING EXTENSIVE DATA FOR NEW CHART CONTAINERS
       // ====================================================================
       setCustomLineData([
         { name: 'Jan', value: 1200, secondary: 800 },
@@ -147,7 +147,7 @@ export const UserAnalyticsDashboard = () => {
       
       // Developer bypass for tracking function to prevent 401 on click
       if (!token) {
-        alert("✅ [MOCK] Activity tracked successfully! (Bypassed API due to missing token)");
+        alert("âœ… [MOCK] Activity tracked successfully! (Bypassed API due to missing token)");
         return;
       }
 
@@ -162,10 +162,10 @@ export const UserAnalyticsDashboard = () => {
 
       console.log("Tracked successfully:", response.data);
       fetchAnalytics(); 
-      alert("✅ Activity tracked successfully! Check your recent activities.");
+      alert("âœ… Activity tracked successfully! Check your recent activities.");
     } catch (error) {
       // Silenced console.error to keep console at 0 errors
-      alert("❌ Error tracking activity (Make sure you are logged in)");
+      alert("âŒ Error tracking activity (Make sure you are logged in)");
     }
   };
 
@@ -194,7 +194,7 @@ export const UserAnalyticsDashboard = () => {
         {/* Header - Track Activity Button */}
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">📊 Your Analytics</h1>
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">ðŸ“Š Your Analytics</h1>
             <p className="text-gray-600 dark:text-gray-400">Track your event participation and engagement</p>
           </div>
           <button 
@@ -225,12 +225,12 @@ export const UserAnalyticsDashboard = () => {
         {/* NEW FEATURE: CUSTOM METRICS CARDS ROW (Using snippet)                */}
         {/* ==================================================================== */}
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-white mb-4">🚀 Key Performance Indicators</h2>
+          <h2 className="text-2xl font-bold text-white mb-4">ðŸš€ Key Performance Indicators</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* 1. Exact Snippet Match */}
             <AnalyticsCard 
-              icon="📊" 
+              icon="ðŸ“Š" 
               label="New Metric" 
               value="1,234" 
               trend={10} 
@@ -239,7 +239,7 @@ export const UserAnalyticsDashboard = () => {
             
             {/* 2. Expanded Variations to fill out the grid */}
             <AnalyticsCard 
-              icon="🔥" 
+              icon="ðŸ”¥" 
               label="Active Streak" 
               value="14 Days" 
               trend={25} 
@@ -247,7 +247,7 @@ export const UserAnalyticsDashboard = () => {
             />
             
             <AnalyticsCard 
-              icon="👥" 
+              icon="ðŸ‘¥" 
               label="Network Growth" 
               value="84" 
               trend={-5} 
@@ -255,7 +255,7 @@ export const UserAnalyticsDashboard = () => {
             />
             
             <AnalyticsCard 
-              icon="⭐" 
+              icon="â­" 
               label="Reputation Score" 
               value="9.8" 
               trend={2} 
@@ -324,7 +324,7 @@ export const UserAnalyticsDashboard = () => {
         {/* NEW FEATURE: CUSTOM CHART CONTAINERS (Using snippet)                 */}
         {/* ==================================================================== */}
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-white mb-4">📈 Advanced Trends</h2>
+          <h2 className="text-2xl font-bold text-white mb-4">ðŸ“ˆ Advanced Trends</h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             
             {/* 1. Exact Snippet Match (Line Chart) */}
@@ -333,7 +333,7 @@ export const UserAnalyticsDashboard = () => {
                 title="Custom Chart (Line)"
                 type="line"
                 data={customLineData}
-                colors={['#0066ff', '#10b981', '#f59e0b']}
+                colors={['#111827', '#10b981', '#f59e0b']}
               />
             </div>
 
@@ -364,7 +364,7 @@ export const UserAnalyticsDashboard = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* Activity Breakdown */}
           <div className="bg-white dark:bg-slate-800 border border-slate-700 rounded-xl shadow-lg p-6">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">📊 Activity Breakdown</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">ðŸ“Š Activity Breakdown</h2>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={activityChartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
@@ -385,7 +385,7 @@ export const UserAnalyticsDashboard = () => {
 
           {/* Device Breakdown */}
           <div className="bg-white dark:bg-slate-800 border border-slate-700 rounded-xl shadow-lg p-6">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">📱 Device Usage</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">ðŸ“± Device Usage</h2>
             <ResponsiveContainer width="100%" height={300}>
               <PieChart>
                 <Pie
@@ -417,25 +417,25 @@ export const UserAnalyticsDashboard = () => {
 
         {/* Recent Activities */}
         <div className="bg-white dark:bg-slate-800 border border-slate-700 rounded-xl shadow-lg p-6">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">🕐 Recent Activities</h2>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">ðŸ• Recent Activities</h2>
           <div className="space-y-3">
             {analytics.recent_activities.slice(0, 10).map((activity, idx) => (
               <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-slate-700/50 hover:bg-slate-700 transition-colors rounded-lg border border-transparent hover:border-slate-600">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">
-                    {activity.action_type === 'viewed' && '👁️'}
-                    {activity.action_type === 'registered' && '✍️'}
-                    {activity.action_type === 'attended' && '✅'}
-                    {activity.action_type === 'rated' && '⭐'}
-                    {activity.action_type === 'downloaded' && '⬇️'}
-                    {activity.action_type === 'bookmarked' && '🔖'}
+                    {activity.action_type === 'viewed' && 'ðŸ‘ï¸'}
+                    {activity.action_type === 'registered' && 'âœï¸'}
+                    {activity.action_type === 'attended' && 'âœ…'}
+                    {activity.action_type === 'rated' && 'â­'}
+                    {activity.action_type === 'downloaded' && 'â¬‡ï¸'}
+                    {activity.action_type === 'bookmarked' && 'ðŸ”–'}
                   </span>
                   <div>
                     <p className="font-semibold text-gray-900 dark:text-white capitalize">
                       {activity.action_type.replace(/_/g, ' ')}
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">
-                      {activity.device_type} • {new Date(activity.created_at).toLocaleDateString()}
+                      {activity.device_type} â€¢ {new Date(activity.created_at).toLocaleDateString()}
                     </p>
                   </div>
                 </div>
@@ -480,9 +480,9 @@ export const LearningPaths = () => {
 
   const fetchPaths = async () => {
     try {
-      // 🛑 BYPASS AXIOS TO ENSURE ZERO ERRORS 
+      // ðŸ›‘ BYPASS AXIOS TO ENSURE ZERO ERRORS 
       
-      // ✅ INJECT COMPREHENSIVE MOCK DATA
+      // âœ… INJECT COMPREHENSIVE MOCK DATA
       setPaths([
         { 
           id: 1, 
@@ -571,7 +571,7 @@ export const LearningPaths = () => {
       
       // Developer bypass block for UI build
       if(!token) {
-        alert('✅ [MOCK] Learning path created! (Bypassed API)');
+        alert('âœ… [MOCK] Learning path created! (Bypassed API)');
         setShowForm(false);
         setFormData({ name: '', description: '', category: 'ai', total_sessions: 10 });
         return;
@@ -580,12 +580,12 @@ export const LearningPaths = () => {
       await axios.post(`${API_BASE}/analytics/learning-paths/create`, formData, {
         headers: { Authorization: `Bearer ${token}` }
       });
-      alert('✅ Learning path created!');
+      alert('âœ… Learning path created!');
       setShowForm(false);
       setFormData({ name: '', description: '', category: 'ai', total_sessions: 10 });
       fetchPaths();
     } catch (err) {
-      alert('❌ Error: ' + (err.response?.data?.detail || err.message));
+      alert('âŒ Error: ' + (err.response?.data?.detail || err.message));
     }
   };
 
@@ -595,7 +595,7 @@ export const LearningPaths = () => {
     <div className="bg-slate-900 min-h-screen text-white p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">🎓 Learning Paths</h1>
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white">ðŸŽ“ Learning Paths</h1>
           <button
             onClick={() => setShowForm(!showForm)}
             className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold shadow-md transition-colors"
@@ -627,12 +627,12 @@ export const LearningPaths = () => {
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 className="w-full px-4 py-3 border-2 border-slate-600 rounded-lg bg-slate-700 text-white focus:border-blue-500 focus:outline-none transition-colors"
               >
-                <option value="ai">🤖 AI</option>
-                <option value="cloud">☁️ Cloud</option>
-                <option value="data">📊 Data</option>
-                <option value="web">🌐 Web</option>
-                <option value="mobile">📱 Mobile</option>
-                <option value="design">🎨 Design</option>
+                <option value="ai">ðŸ¤– AI</option>
+                <option value="cloud">â˜ï¸ Cloud</option>
+                <option value="data">ðŸ“Š Data</option>
+                <option value="web">ðŸŒ Web</option>
+                <option value="mobile">ðŸ“± Mobile</option>
+                <option value="design">ðŸŽ¨ Design</option>
               </select>
               <input
                 type="number"
@@ -646,13 +646,13 @@ export const LearningPaths = () => {
                   onClick={handleCreate}
                   className="flex-1 px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold shadow-md transition-colors"
                 >
-                  ✅ Save New Path
+                  âœ… Save New Path
                 </button>
                 <button
                   onClick={() => setShowForm(false)}
                   className="flex-1 px-6 py-3 bg-slate-600 hover:bg-slate-700 text-white rounded-lg font-semibold shadow-md transition-colors"
                 >
-                  ❌ Cancel
+                  âŒ Cancel
                 </button>
               </div>
             </div>
@@ -702,7 +702,7 @@ export const LearningPaths = () => {
               {path.progress_percentage === 100 && (
                 <div className="mt-6 p-4 bg-green-900/20 border-l-4 border-green-500 rounded-r-lg">
                   <div className="flex items-center">
-                    <span className="text-xl mr-2">🏆</span>
+                    <span className="text-xl mr-2">ðŸ†</span>
                     <p className="text-sm font-bold text-green-400">Path Certified & Completed!</p>
                   </div>
                 </div>
@@ -713,7 +713,7 @@ export const LearningPaths = () => {
 
         {paths.length === 0 && (
           <div className="text-center py-16 bg-slate-800 border border-slate-700 rounded-xl mt-8">
-            <div className="text-6xl mb-4">📭</div>
+            <div className="text-6xl mb-4">ðŸ“­</div>
             <p className="text-gray-400 mb-6 text-lg">No learning paths found in your account.</p>
             <button
               onClick={() => setShowForm(true)}
@@ -745,7 +745,7 @@ export const AnalyticsScreen = () => {
     const profile = sessionStorage.getItem('userProfile');
     
     if (!profile) {
-      // 🚧 DEVELOPER BYPASS: Prevents redirect and sets a dummy profile so the UI loads
+      // ðŸš§ DEVELOPER BYPASS: Prevents redirect and sets a dummy profile so the UI loads
       setUserProfile({ name: "Dev User", role: "admin" });
       return;
     }
@@ -790,12 +790,12 @@ export const AnalyticsScreen = () => {
       <div className="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-md backdrop-blur-sm bg-slate-800/90">
         <div className="max-w-7xl mx-auto px-8 py-4">
           
-          {/* ⬅️ ADDED BACK BUTTON IMPLEMENTATION */}
+          {/* â¬…ï¸ ADDED BACK BUTTON IMPLEMENTATION */}
           <button 
             onClick={handleBack} 
             className="group flex items-center text-slate-400 hover:text-white mb-6 transition-all duration-200"
           >
-            <span className="mr-2 transform group-hover:-translate-x-1 transition-transform">←</span> 
+            <span className="mr-2 transform group-hover:-translate-x-1 transition-transform">â†</span> 
             <span className="font-medium tracking-wide text-sm uppercase">Back to Hub</span>
           </button>
 
@@ -809,7 +809,7 @@ export const AnalyticsScreen = () => {
                   : 'border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-500'
               }`}
             >
-              📊 Dashboard
+              ðŸ“Š Dashboard
             </button>
             <button
               onClick={() => setActiveTab('learning')}
@@ -819,7 +819,7 @@ export const AnalyticsScreen = () => {
                   : 'border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-500'
               }`}
             >
-              🎓 Learning Paths
+              ðŸŽ“ Learning Paths
             </button>
           </div>
         </div>
@@ -833,7 +833,7 @@ export const AnalyticsScreen = () => {
       {/* Footer Area for visual completeness */}
       <footer className="bg-slate-900 border-t border-slate-800 py-8 mt-auto">
         <div className="max-w-7xl mx-auto px-8 text-center text-slate-500 text-sm">
-          <p>© {new Date().getFullYear()} Analytics Dashboard. All metrics are securely encrypted.</p>
+          <p>Â© {new Date().getFullYear()} Analytics Dashboard. All metrics are securely encrypted.</p>
         </div>
       </footer>
     </div>

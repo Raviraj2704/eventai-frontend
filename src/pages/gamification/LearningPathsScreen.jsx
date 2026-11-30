@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Event AI Library (SHRM Library Design)
 // File: src/pages/gamification/LearningPathsScreen.jsx
 // ============================================================================
@@ -256,7 +256,7 @@ const LearningPathsScreen = () => {
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Quarterly report_March 2024"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8]"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827]"
                   required
                 />
               </div>
@@ -266,7 +266,7 @@ const LearningPathsScreen = () => {
                 <select
                   value={formData.category}
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-[14px] font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8]"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-[14px] font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827]"
                 >
                   <option value="pdf">PDF Document</option>
                   <option value="image">Image</option>
@@ -278,8 +278,8 @@ const LearningPathsScreen = () => {
               {/* TOGGLE UPLOAD MODE */}
               <div>
                 <div className="flex gap-2 mb-3">
-                  <button type="button" onClick={() => setUploadMode('file')} className={`flex-1 py-2 text-[12px] font-bold rounded-lg border transition ${uploadMode === 'file' ? 'bg-[#0000c8] text-white border-[#0000c8]' : 'bg-slate-50 text-slate-500 border-slate-200'}`}>Direct Upload</button>
-                  <button type="button" onClick={() => setUploadMode('url')} className={`flex-1 py-2 text-[12px] font-bold rounded-lg border transition ${uploadMode === 'url' ? 'bg-[#0000c8] text-white border-[#0000c8]' : 'bg-slate-50 text-slate-500 border-slate-200'}`}>Paste URL</button>
+                  <button type="button" onClick={() => setUploadMode('file')} className={`flex-1 py-2 text-[12px] font-bold rounded-lg border transition ${uploadMode === 'file' ? 'bg-[#111827] text-white border-[#111827]' : 'bg-slate-50 text-slate-500 border-slate-200'}`}>Direct Upload</button>
+                  <button type="button" onClick={() => setUploadMode('url')} className={`flex-1 py-2 text-[12px] font-bold rounded-lg border transition ${uploadMode === 'url' ? 'bg-[#111827] text-white border-[#111827]' : 'bg-slate-50 text-slate-500 border-slate-200'}`}>Paste URL</button>
                 </div>
 
                 {uploadMode === 'file' ? (
@@ -292,7 +292,7 @@ const LearningPathsScreen = () => {
                     />
                     <Upload className="mx-auto text-slate-400 mb-2" size={20} />
                     <p className="text-[12px] font-bold text-slate-600">
-                      {formData.description.startsWith('data:') ? 'File Attached Successfully ✓' : 'Tap to select file (Max 5MB)'}
+                      {formData.description.startsWith('data:') ? 'File Attached Successfully âœ“' : 'Tap to select file (Max 5MB)'}
                     </p>
                   </div>
                 ) : (
@@ -301,7 +301,7 @@ const LearningPathsScreen = () => {
                     value={formData.description.startsWith('data:') ? '' : formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="https://..."
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0000c8]/20 focus:border-[#0000c8]"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-[14px] font-medium text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#111827]/20 focus:border-[#111827]"
                   />
                 )}
               </div>
@@ -310,7 +310,7 @@ const LearningPathsScreen = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-xl bg-[#0000c8] text-white py-3.5 text-[15px] font-bold shadow-md hover:bg-blue-800 transition disabled:opacity-70"
+              className="w-full rounded-xl bg-[#111827] text-white py-3.5 text-[15px] font-bold shadow-md hover:bg-blue-800 transition disabled:opacity-70"
             >
               {isSubmitting ? 'Uploading...' : 'Upload Resource'}
             </button>

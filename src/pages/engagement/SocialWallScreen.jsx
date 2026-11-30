@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Social Wall (matches the reference design)
 // File: src/pages/engagement/SocialWallScreen.jsx
 // Route: /social-wall
@@ -54,7 +54,7 @@ export default function SocialWallScreen() {
 
       <div className="bg-slate-50 px-4 py-4 space-y-5 min-h-[70vh]">
         <div className="rounded-2xl bg-white p-4 shadow-sm">
-          <p className="text-center text-[#0000c8] font-semibold leading-relaxed">
+          <p className="text-center text-[#111827] font-semibold leading-relaxed">
             Use #DreamcastAnnual24 on your Social Media to get featured!
           </p>
         </div>

@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Session form
 // File: src/components/sessions/SessionForm.jsx
 // Modes:
@@ -340,7 +340,7 @@ export default function SessionForm({ mode, isAdmin, sessionId, initial, onClose
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-lg bg-[#0000c8] text-white py-3 font-semibold disabled:opacity-50"
+            className="w-full rounded-lg bg-[#111827] text-white py-3 font-semibold disabled:opacity-50"
           >
             {submitLabel}
           </button>

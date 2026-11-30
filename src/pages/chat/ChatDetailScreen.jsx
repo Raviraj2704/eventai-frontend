@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // File: src/pages/chat/ChatDetailScreen.jsx
 // Purpose: Live Conversation & Accept/Reject Logic (Fixed Layout & Delete)
 // ============================================================================
@@ -121,7 +121,7 @@ export default function ChatDetailScreen() {
   } else {
     renderFooter = (
       <div className="flex items-center gap-3">
-        <div className="flex-1 border border-slate-300 rounded-[20px] bg-slate-50 px-4 py-2.5 flex items-center focus-within:bg-white focus-within:border-[#0000c8] transition-colors">
+        <div className="flex-1 border border-slate-300 rounded-[20px] bg-slate-50 px-4 py-2.5 flex items-center focus-within:bg-white focus-within:border-[#111827] transition-colors">
           <input 
             type="text" 
             value={message}
@@ -135,7 +135,7 @@ export default function ChatDetailScreen() {
         <button 
           onClick={handleSend}
           disabled={sending || !message.trim()}
-          className="w-12 h-12 rounded-full bg-[#0000c8] flex items-center justify-center flex-shrink-0 shadow-md disabled:opacity-50"
+          className="w-12 h-12 rounded-full bg-[#111827] flex items-center justify-center flex-shrink-0 shadow-md disabled:opacity-50"
         >
           {sending ? <Loader2 size={20} className="text-white animate-spin" /> : <Send size={18} className="text-white ml-1" />}
         </button>
@@ -179,7 +179,7 @@ export default function ChatDetailScreen() {
                     <div 
                       className={`px-4 py-2.5 text-[15px] break-words w-fit min-w-[50px] shadow-sm ${
                         isMe 
-                          ? 'bg-[#0000c8] text-white rounded-[18px] rounded-br-sm' 
+                          ? 'bg-[#111827] text-white rounded-[18px] rounded-br-sm' 
                           : 'bg-white border border-slate-200 text-slate-800 rounded-[18px] rounded-bl-sm'
                       }`}
                     >

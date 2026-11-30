@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // My Calendar (matches the reference video)
 // File: src/pages/main/MyCalendarScreen.jsx
 // Route: /my-calendar
@@ -103,7 +103,7 @@ export default function MyCalendarScreen() {
               type="button"
               onClick={() => setSelectedDay(d.date)}
               className={`shrink-0 rounded-xl px-4 py-2 text-left border ${
-                active ? 'bg-[#0000c8] border-[#0000c8] text-white' : 'bg-white border-slate-300 text-slate-800'
+                active ? 'bg-[#111827] border-[#111827] text-white' : 'bg-white border-slate-300 text-slate-800'
               }`}
             >
               <p className="text-sm font-semibold">{d.label}</p>
@@ -125,7 +125,7 @@ export default function MyCalendarScreen() {
             <button
               type="button"
               onClick={() => navigate('/sessions')}
-              className="rounded-lg bg-[#0000c8] text-white px-4 py-2 text-sm font-semibold"
+              className="rounded-lg bg-[#111827] text-white px-4 py-2 text-sm font-semibold"
             >
               Browse sessions
             </button>

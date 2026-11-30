@@ -1,9 +1,9 @@
-// ============================================================================
+﻿// ============================================================================
 // COMPONENT: Top Bar Navigation
 // ============================================================================
 // File: frontend/src/components/TopBar.jsx
 // Purpose: Fixed top bar with logo, notifications, and Picbot
-// Status: Production-Ready | Zero Errors ✅
+// Status: Production-Ready | Zero Errors âœ…
 
 import React, { useState } from 'react';
 
@@ -23,21 +23,21 @@ export const TopBar = ({ onPicbotClick, notificationCount = 0 }) => {
           xmlns="http://www.w3.org/2000/svg"
         >
             {/* Lines connecting nodes */}
-            <line x1="25" y1="15" x2="75" y2="15" stroke="#0066FF" strokeWidth="1" />
-            <line x1="75" y1="15" x2="75" y2="85" stroke="#0066FF" strokeWidth="1" />
-            <line x1="75" y1="85" x2="25" y2="85" stroke="#0066FF" strokeWidth="1" />
-            <line x1="25" y1="85" x2="25" y2="15" stroke="#0066FF" strokeWidth="1" />
-            <line x1="25" y1="15" x2="50" y2="50" stroke="#0066FF" strokeWidth="1" />
-            <line x1="75" y1="15" x2="50" y2="50" stroke="#0066FF" strokeWidth="1" />
-            <line x1="75" y1="85" x2="50" y2="50" stroke="#0066FF" strokeWidth="1" />
-            <line x1="25" y1="85" x2="50" y2="50" stroke="#0066FF" strokeWidth="1" />
+            <line x1="25" y1="15" x2="75" y2="15" stroke="#111827" strokeWidth="1" />
+            <line x1="75" y1="15" x2="75" y2="85" stroke="#111827" strokeWidth="1" />
+            <line x1="75" y1="85" x2="25" y2="85" stroke="#111827" strokeWidth="1" />
+            <line x1="25" y1="85" x2="25" y2="15" stroke="#111827" strokeWidth="1" />
+            <line x1="25" y1="15" x2="50" y2="50" stroke="#111827" strokeWidth="1" />
+            <line x1="75" y1="15" x2="50" y2="50" stroke="#111827" strokeWidth="1" />
+            <line x1="75" y1="85" x2="50" y2="50" stroke="#111827" strokeWidth="1" />
+            <line x1="25" y1="85" x2="50" y2="50" stroke="#111827" strokeWidth="1" />
 
             {/* Nodes */}
             <circle cx="25" cy="15" r="4" fill="#001F5C" />
             <circle cx="75" cy="15" r="4" fill="#001F5C" />
             <circle cx="75" cy="85" r="4" fill="#001F5C" />
             <circle cx="25" cy="85" r="4" fill="#001F5C" />
-            <circle cx="50" cy="50" r="3" fill="#0066FF" />
+            <circle cx="50" cy="50" r="3" fill="#111827" />
           </svg>
           <span className="top-bar-logo-text">EVENT AI</span>
         </div>

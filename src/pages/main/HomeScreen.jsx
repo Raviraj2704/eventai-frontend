@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Home Screen (matches the reference screenshots)
 // File: src/pages/main/HomeScreen.jsx
 // Route: /home
@@ -32,7 +32,7 @@ const SOCIAL_LINKS = [
   { label: 'X', mark: 'X', url: '' },
   { label: 'Instagram', mark: 'IG', url: '' },
   { label: 'LinkedIn', mark: 'in', url: '' },
-  { label: 'YouTube', mark: '▶', url: '' },
+  { label: 'YouTube', mark: 'â–¶', url: '' },
   { label: 'Website', icon: Globe, url: '' },
 ];
 
@@ -286,7 +286,7 @@ export default function HomeScreen() {
             onClick={() => navigate(path)}
             className="flex flex-col items-center gap-2"
           >
-            <span className="w-14 h-14 rounded-2xl bg-[#0000c8] text-white flex items-center justify-center shadow-sm">
+            <span className="w-14 h-14 rounded-2xl bg-[#111827] text-white flex items-center justify-center shadow-sm">
               <Icon size={22} />
             </span>
             <span className="text-[11px] text-neutral-800 text-center leading-tight">{label}</span>
@@ -343,7 +343,7 @@ export default function HomeScreen() {
         <div className="px-4 pt-8">
           <div className="flex justify-between items-center">
             <h2 className="text-lg font-semibold text-neutral-900">Recommended For You</h2>
-            <button type="button" onClick={() => navigate('/ai-matches')} className="text-sm text-[#0000c8] font-medium">
+            <button type="button" onClick={() => navigate('/ai-matches')} className="text-sm text-[#111827] font-medium">
               View All
             </button>
           </div>
@@ -372,7 +372,7 @@ export default function HomeScreen() {
                       </div>
                     )}
                   </div>
-                  <p className="text-sm text-[#0000c8] mt-2 capitalize">{type.toLowerCase()}</p>
+                  <p className="text-sm text-[#111827] mt-2 capitalize">{type.toLowerCase()}</p>
                   <p className="text-sm font-medium text-neutral-900 line-clamp-2">{title}</p>
                   {subtitle && <p className="text-xs text-neutral-500 truncate">{subtitle}</p>}
                 </button>
@@ -387,7 +387,7 @@ export default function HomeScreen() {
         <div className="px-4 pt-8">
           <div className="flex justify-between items-center">
             <h2 className="text-lg font-semibold text-neutral-900">Leaderboard</h2>
-            <button type="button" onClick={() => navigate('/engagement-center')} className="text-sm text-[#0000c8] font-medium">
+            <button type="button" onClick={() => navigate('/engagement-center')} className="text-sm text-[#111827] font-medium">
               View All
             </button>
           </div>
@@ -400,7 +400,7 @@ export default function HomeScreen() {
                   key={entry.user_id ?? i}
                   className={`flex-1 flex flex-col items-center text-center rounded-2xl px-2 py-4 ${
                     isFirst
-                      ? 'bg-[#0000c8] text-white shadow-lg -mt-4'
+                      ? 'bg-[#111827] text-white shadow-lg -mt-4'
                       : 'bg-white border border-neutral-200 text-neutral-900'
                   }`}
                 >
@@ -420,7 +420,7 @@ export default function HomeScreen() {
                     #{entry.rank}
                   </p>
                   <p className="text-sm font-semibold truncate w-full">{entry.name}</p>
-                  <p className={`text-sm font-bold ${isFirst ? 'text-white' : 'text-[#0000c8]'}`}>
+                  <p className={`text-sm font-bold ${isFirst ? 'text-white' : 'text-[#111827]'}`}>
                     {entry.total_points}
                   </p>
                 </div>
@@ -435,7 +435,7 @@ export default function HomeScreen() {
         <div className="px-4 pt-8">
           <div className="flex justify-between items-center">
             <h2 className="text-lg font-semibold text-neutral-900">Activity Hub</h2>
-            <button type="button" onClick={() => navigate('/activity-hub')} className="text-sm text-[#0000c8] font-medium">
+            <button type="button" onClick={() => navigate('/activity-hub')} className="text-sm text-[#111827] font-medium">
               View All
             </button>
           </div>

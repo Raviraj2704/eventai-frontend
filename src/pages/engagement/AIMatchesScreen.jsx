@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // AI Matches (matches the reference video)
 // File: src/pages/engagement/AIMatchesScreen.jsx
 // Route: /ai-matches
@@ -237,7 +237,7 @@ export default function AIMatchesScreen() {
                 active
                   ? isSessions
                     ? 'text-purple-700 border-purple-700'
-                    : 'text-[#0000c8] border-[#0000c8]'
+                    : 'text-[#111827] border-[#111827]'
                   : 'text-slate-500 border-transparent'
               }`}
             >

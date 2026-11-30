@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Connection button for an attendee profile
 // File: src/components/networking/ConnectionButton.jsx
 // Real API only:
@@ -114,7 +114,7 @@ export default function ConnectionButton({ userId, onChat }) {
         <button type="button" onClick={() => respond('reject')} disabled={busy} className={`${button} border-slate-300 text-slate-800`}>
           <X size={16} /> Decline
         </button>
-        <button type="button" onClick={() => respond('accept')} disabled={busy} className={`${button} border-[#0000c8] bg-[#0000c8] text-white`}>
+        <button type="button" onClick={() => respond('accept')} disabled={busy} className={`${button} border-[#111827] bg-[#111827] text-white`}>
           <Check size={16} /> Accept
         </button>
       </div>
@@ -124,7 +124,7 @@ export default function ConnectionButton({ userId, onChat }) {
   // none
   return (
     <>
-      <button type="button" onClick={() => setSheetOpen(true)} className={`${button} border-[#0000c8] text-[#0000c8]`}>
+      <button type="button" onClick={() => setSheetOpen(true)} className={`${button} border-[#111827] text-[#111827]`}>
         <UserPlus size={16} /> Connect
       </button>
 
@@ -152,7 +152,7 @@ export default function ConnectionButton({ userId, onChat }) {
               type="button"
               onClick={sendRequest}
               disabled={busy}
-              className="w-full rounded-lg bg-[#0000c8] text-white py-3 font-semibold disabled:opacity-50"
+              className="w-full rounded-lg bg-[#111827] text-white py-3 font-semibold disabled:opacity-50"
             >
               {busy ? 'Sending...' : 'Connect'}
             </button>
@@ -162,3 +162,4 @@ export default function ConnectionButton({ userId, onChat }) {
     </>
   );
 }
+

@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // Sessions Screen (matches the reference video & Adobe XD Filter Design)
 // File: src/pages/main/SessionsScreen.jsx
 // ============================================================================
@@ -162,7 +162,7 @@ function SessionCard({ item, busy, onOpen, onToggleSchedule, onToggleBookmark, o
             disabled={busy}
             className={`flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-semibold disabled:opacity-50 ${
               item.is_scheduled
-                ? 'bg-[#0000c8] text-white'
+                ? 'bg-[#111827] text-white'
                 : 'border border-slate-300 text-slate-800'
             }`}
           >
@@ -397,7 +397,7 @@ export default function SessionsScreen() {
               tab === t.key
                 ? t.key === 'ai'
                   ? 'text-purple-700 border-b-2 border-purple-700'
-                  : 'text-[#0000c8] border-b-2 border-[#0000c8]'
+                  : 'text-[#111827] border-b-2 border-[#111827]'
                 : 'text-slate-500'
             }`}
           >
@@ -419,7 +419,7 @@ export default function SessionsScreen() {
                 type="button"
                 onClick={() => setSelectedDay(d.date)}
                 className={`shrink-0 rounded-xl px-4 py-2 text-left border ${
-                  active ? 'bg-[#0000c8] border-[#0000c8] text-white' : 'bg-white border-slate-300 text-slate-800'
+                  active ? 'bg-[#111827] border-[#111827] text-white' : 'bg-white border-slate-300 text-slate-800'
                 }`}
               >
                 <p className="text-sm font-semibold">{d.label}</p>
@@ -622,7 +622,7 @@ export default function SessionsScreen() {
               <button
                 type="button"
                 onClick={applyFilters}
-                className="w-full rounded-xl bg-[#0000c8] text-white py-4 text-[14px] font-bold shadow-md hover:bg-blue-800 transition"
+                className="w-full rounded-xl bg-[#111827] text-white py-4 text-[14px] font-bold shadow-md hover:bg-blue-800 transition"
               >
                 Apply Filters
               </button>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   BookOpen, CheckCircle, XCircle, RotateCcw, Award, Loader, 
   Sparkles, Edit3, Plus, Trash2, X, Save 
@@ -122,7 +122,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
     return (
       <div className="min-h-screen bg-white dark:bg-slate-950 flex items-center justify-center">
         <div className="text-center">
-          <Loader className="text-[#0000c8] mx-auto mb-4 animate-spin" size={48}/>
+          <Loader className="text-[#111827] mx-auto mb-4 animate-spin" size={48}/>
           <p className="text-base text-slate-600 dark:text-slate-400">Loading quiz...</p>
         </div>
       </div>
@@ -134,7 +134,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-20">
       {/* Header */}
-      <div className="bg-[#0000c8] text-white p-6 pt-8">
+      <div className="bg-[#111827] text-white p-6 pt-8">
         <div className="max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold">Session Quiz</h1>
@@ -156,7 +156,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
               <button
                 type="button"
                 onClick={() => setEditingMode(true)}
-                className="flex items-center gap-1.5 px-3 py-2 bg-white text-[#0000c8] hover:bg-white/90 rounded-lg text-xs font-semibold shadow-sm transition-all"
+                className="flex items-center gap-1.5 px-3 py-2 bg-white text-[#111827] hover:bg-white/90 rounded-lg text-xs font-semibold shadow-sm transition-all"
               >
                 <Edit3 size={14} />
                 Edit Questions
@@ -191,7 +191,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
                   type="button"
                   onClick={handleGenerateAI}
                   disabled={generating}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-[#0000c8] text-white rounded-lg text-xs font-semibold"
+                  className="flex items-center gap-1.5 px-4 py-2 bg-[#111827] text-white rounded-lg text-xs font-semibold"
                 >
                   <Sparkles size={14} />
                   Auto-Generate Quiz
@@ -228,7 +228,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
                   <p className="text-xs text-slate-500">Incorrect</p>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-[#0000c8]">+{score?.points || 0}</div>
+                  <div className="text-2xl font-bold text-[#111827]">+{score?.points || 0}</div>
                   <p className="text-xs text-slate-500">Points</p>
                 </div>
               </div>
@@ -269,7 +269,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
                             </p>
                           )}
                           {q.explanation && (
-                            <p className="text-xs text-slate-500 mt-2 italic">💡 {q.explanation}</p>
+                            <p className="text-xs text-slate-500 mt-2 italic">ðŸ’¡ {q.explanation}</p>
                           )}
                         </div>
                       </div>
@@ -281,7 +281,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
 
             <button
               onClick={handleReset}
-              className="w-full flex items-center justify-center gap-2 py-3 bg-[#0000c8] text-white rounded-xl font-semibold shadow-sm"
+              className="w-full flex items-center justify-center gap-2 py-3 bg-[#111827] text-white rounded-xl font-semibold shadow-sm"
             >
               <RotateCcw size={16} /> Retake Quiz
             </button>
@@ -297,7 +297,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
               </div>
               <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#0000c8] transition-all duration-300"
+                  className="h-full bg-[#111827] transition-all duration-300"
                   style={{ width: `${((currentQuestion + 1) / quiz.questions.length) * 100}%` }}
                 />
               </div>
@@ -310,7 +310,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
               </h2>
               {quiz.questions[currentQuestion]?.hint && (
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic">
-                  💡 Hint: {quiz.questions[currentQuestion].hint}
+                  ðŸ’¡ Hint: {quiz.questions[currentQuestion].hint}
                 </p>
               )}
             </div>
@@ -326,14 +326,14 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
                     onClick={() => handleAnswer(currentQuestion, idx)}
                     className={`w-full p-3.5 text-left rounded-xl border text-sm font-medium transition-all flex items-center gap-3 ${
                       selected
-                        ? 'border-[#0000c8] bg-blue-50/60 dark:bg-blue-950/30 text-[#0000c8]'
+                        ? 'border-[#111827] bg-blue-50/60 dark:bg-blue-950/30 text-[#111827]'
                         : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 text-slate-800 dark:text-slate-200'
                     }`}
                   >
                     <span
                       className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 text-xs ${
                         selected
-                          ? 'border-[#0000c8] bg-[#0000c8] text-white'
+                          ? 'border-[#111827] bg-[#111827] text-white'
                           : 'border-slate-300 dark:border-slate-600'
                       }`}
                     >
@@ -359,7 +359,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
                 <button
                   type="button"
                   onClick={() => setCurrentQuestion((prev) => prev + 1)}
-                  className="flex-1 py-2.5 bg-[#0000c8] text-white rounded-xl text-xs font-semibold"
+                  className="flex-1 py-2.5 bg-[#111827] text-white rounded-xl text-xs font-semibold"
                 >
                   Next
                 </button>
@@ -427,7 +427,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
                             updated[qIndex].correct_answer = optIdx;
                             setEditQuestions(updated);
                           }}
-                          className="accent-[#0000c8]"
+                          className="accent-[#111827]"
                         />
                         <input
                           type="text"
@@ -476,7 +476,7 @@ const AIQuizGenerator = ({ sessionId, sessionTitle }) => {
               <button
                 type="button"
                 onClick={handleSaveManualQuiz}
-                className="px-4 py-2 bg-[#0000c8] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5"
+                className="px-4 py-2 bg-[#111827] text-white rounded-lg text-xs font-semibold flex items-center gap-1.5"
               >
                 <Save size={14}/> Save Quiz
               </button>

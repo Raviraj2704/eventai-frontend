@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { apiGet, apiPost } from '../services/api';
 
 // ============= COLOR SCHEME & DESIGN TOKENS =============
 const colors = {
-  primary: '#2563eb',      // Professional blue
+  primary: '#111827',      // Professional blue
   secondary: '#f97316',    // Modern orange
   success: '#10b981',
   danger: '#ef4444',
@@ -48,7 +48,7 @@ export const PersonCard = ({ person, onConnect, isConnected, isPending }) => {
             <h3 className="font-bold text-lg text-gray-900">{person.full_name}</h3>
             <p className="text-sm text-gray-600">{person.headline}</p>
             <div className="flex items-center mt-1 space-x-2">
-              <span className="text-xs text-gray-500">📍 {person.location}</span>
+              <span className="text-xs text-gray-500">ðŸ“ {person.location}</span>
             </div>
           </div>
         </div>
@@ -91,7 +91,7 @@ export const PersonCard = ({ person, onConnect, isConnected, isPending }) => {
           onClick={() => setShowMessage(!showMessage)}
           className="flex-1 px-4 py-2 bg-white border-2 border-gray-300 text-gray-700 font-semibold rounded-lg hover:border-blue-500 hover:text-blue-600 transition-colors"
         >
-          💬 Message
+          ðŸ’¬ Message
         </button>
         
         {!isConnected && (
@@ -99,13 +99,13 @@ export const PersonCard = ({ person, onConnect, isConnected, isPending }) => {
             onClick={() => onConnect(person.id)}
             className="flex-1 px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
           >
-            🤝 {isPending ? 'Pending' : 'Connect'}
+            ðŸ¤ {isPending ? 'Pending' : 'Connect'}
           </button>
         )}
         
         {isConnected && (
           <button className="flex-1 px-4 py-2 bg-green-600 text-white font-semibold rounded-lg cursor-default">
-            ✓ Connected
+            âœ“ Connected
           </button>
         )}
       </div>
@@ -197,7 +197,7 @@ export const ChatInterface = ({ conversation, messages, currentUserId, onSendMes
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
-              <span className="text-xl">💬</span>
+              <span className="text-xl">ðŸ’¬</span>
             </div>
             <div>
               <h2 className="font-bold text-lg">Chat Conversation</h2>
@@ -411,7 +411,7 @@ export const MessagingPage = () => {
       <div className="w-80 border-r border-gray-200 flex flex-col relative">
         {error && (
           <div className="absolute top-0 left-0 right-0 bg-red-100 text-red-700 p-3 text-sm z-10 shadow flex justify-between items-center">
-            <span>⚠️ {error}</span>
+            <span>âš ï¸ {error}</span>
             <button onClick={loadConversations} className="underline hover:no-underline">Retry</button>
           </div>
         )}
@@ -434,7 +434,7 @@ export const MessagingPage = () => {
         ) : (
           <div className="flex items-center justify-center h-full bg-white rounded-2xl shadow-lg">
             <div className="text-center">
-              <div className="text-6xl mb-4">💬</div>
+              <div className="text-6xl mb-4">ðŸ’¬</div>
               <h2 className="text-2xl font-bold text-gray-900">Select a conversation</h2>
               <p className="text-gray-600 mt-2">Choose from your messages to get started</p>
             </div>
@@ -451,3 +451,4 @@ export default {
   ConversationsList,
   MessagingPage
 };
+
