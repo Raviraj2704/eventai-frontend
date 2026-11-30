@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // EventAI Login & Password Reset Screen (Self-Contained, Zero Import Conflicts)
 // File: src/pages/auth/LoginScreen.jsx
 // ============================================================================
@@ -156,8 +156,7 @@ export default function LoginScreen() {
     } catch (err) {
       const msg =
         err?.response?.data?.detail ||
-        err?.data?.detail ||
-        'Failed to send reset email';
+        err?.response?.data?.error || err?.data?.detail || err?.message || 'Failed to send reset email';
       toast.error(msg);
     } finally {
       setLoading(false);
@@ -337,7 +336,7 @@ export default function LoginScreen() {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
+                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                 className={inputClass}
                 disabled={loading}
               />
@@ -392,7 +391,7 @@ export default function LoginScreen() {
             >
               Privacy Policy
             </button>
-            <span>•</span>
+            <span>â€¢</span>
             <button
               type="button"
               onClick={() => navigate('/terms')}

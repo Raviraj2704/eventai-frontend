@@ -1,19 +1,19 @@
-/* ============================================================================
+﻿/* ============================================================================
    DESIGN SYSTEM - MASTER VARIABLES
    ============================================================================
    File: frontend/src/styles/variables.css
    Purpose: Single source of truth for all design tokens
    Usage: Import this in ALL 22 .css files with @import 'variables.css';
-   Status: Production-Ready ✅
+   Status: Production-Ready âœ…
 */
 :root {
   /* ========== COLOR TOKENS ========== */
   /* Light Mode (Default) */
   --color-bg-light: #f9fafb;
   --color-bg-white: #ffffff;
-  --color-blue-bright: #0066ff;
-  --color-blue-dark: #001f5c;
-  --color-cyan: #00d9ff;
+  --color-blue-bright: #111827;
+  --color-blue-dark: #030712;
+  --color-cyan: #6b7280;
   --color-gray-dark: #1f2937;
   --color-gray-medium: #6b7280;
   --color-gray-light: #e5e7eb;
@@ -153,7 +153,7 @@
   :root {
     --color-gray-dark: #000000;
     --color-gray-light: #cccccc;
-    --color-blue-bright: #0033ff;
+    --color-blue-bright: #000000;
   }
 }
 
@@ -204,13 +204,13 @@
    Normal interaction: transition: all var(--transition-normal);
 
    BUTTONS SIZING:
-   Height: var(--button-height) → 48px
+   Height: var(--button-height) â†’ 48px
    Padding: 0 var(--spacing-lg);
 
    INPUTS SIZING:
-   Height: var(--input-height) → 56px
-   Font: var(--input-font-size) → 16px (prevents iOS zoom)
-   Padding: var(--input-padding) → 12px 16px
+   Height: var(--input-height) â†’ 56px
+   Font: var(--input-font-size) â†’ 16px (prevents iOS zoom)
+   Padding: var(--input-padding) â†’ 12px 16px
 
    ============================================================================
 */

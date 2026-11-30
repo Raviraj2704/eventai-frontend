@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // FEATURE 17: SERVICE WORKER REGISTRATION
 // ============================================================================
 // File: src/utils/serviceWorkerRegistration.js
@@ -50,12 +50,12 @@ const notifyUserOfUpdate = () => {
   const updateNotification = document.createElement('div');
   updateNotification.className = `
     fixed bottom-4 left-4 right-4 md:right-auto md:w-96
-    bg-blue-500 text-white px-4 py-3 rounded-lg shadow-lg
+    bg-neutral-900 text-white px-4 py-3 rounded-lg shadow-lg
     z-50 flex items-center justify-between
   `;
   updateNotification.innerHTML = `
     <span>A new version is available!</span>
-    <button id="update-btn" class="ml-4 px-4 py-1 bg-white text-blue-500 rounded font-semibold hover:bg-gray-100">
+    <button id="update-btn" class="ml-4 px-4 py-1 bg-white text-neutral-900 rounded font-semibold hover:bg-gray-100">
       Update
     </button>
   `;
