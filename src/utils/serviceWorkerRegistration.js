@@ -110,3 +110,4 @@ export const registerBackgroundSync = (tag) => {
 };
 
 console.log('[SW Registration] Loaded');
+

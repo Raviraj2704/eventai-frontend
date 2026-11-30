@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, User, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -49,7 +49,7 @@ const RegisterScreen = () => {
 
     setLoading(true);
     try {
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'https://event-ai-backend-o2f3.onrender.com/api/v1';
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'https://eventai-backend-8txu.onrender.com/api/v1';
       const response = await fetch(`${baseUrl}/auth/register`, {
         method: 'POST',
         headers: {
@@ -167,7 +167,7 @@ const RegisterScreen = () => {
                   value={formData.password}
                   onChange={handleChange}
                   className="pl-10 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500 outline-none"
-                  placeholder="••••••••"
+                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                 />
                 <button
                   type="button"
@@ -199,7 +199,7 @@ const RegisterScreen = () => {
             <Link to="/privacy" className="hover:text-gray-600 underline">
               Privacy Policy
             </Link>
-            <span>•</span>
+            <span>â€¢</span>
             <Link to="/terms" className="hover:text-gray-600 underline">
               Terms of Service
             </Link>
