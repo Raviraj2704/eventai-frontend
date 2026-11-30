@@ -110,7 +110,7 @@ class RouteErrorBoundary extends React.Component {
             <button
               type="button"
               onClick={this.handleReload}
-              className="w-full py-2.5 rounded-[12px] bg-[#0000c8] text-white text-[13px] font-bold hover:bg-blue-900 transition-colors"
+              className="w-full py-2.5 rounded-[12px] bg-slate-900 text-white text-[13px] font-bold hover:bg-slate-800 transition-colors"
             >
               Reload App
             </button>
