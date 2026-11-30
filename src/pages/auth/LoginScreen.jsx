@@ -203,7 +203,7 @@ export default function LoginScreen() {
   const inputClass =
     'flex-1 bg-transparent text-[15px] font-medium text-slate-800 focus:outline-none placeholder:text-slate-400';
   const btnClass =
-    'w-full rounded-[14px] bg-[#111827] text-white py-4 text-[15px] font-bold shadow-md shadow-blue-900/10 hover:bg-blue-800 transition disabled:opacity-50 flex items-center justify-center gap-2';
+    'w-full rounded-[14px] bg-[#111827] text-white py-4 text-[15px] font-bold shadow-md shadow-black/10 hover:bg-neutral-800 transition disabled:opacity-50 flex items-center justify-center gap-2';
 
   return (
     <div className="min-h-screen bg-white max-w-[430px] mx-auto flex flex-col justify-center px-6 relative">
@@ -405,6 +405,7 @@ export default function LoginScreen() {
     </div>
   );
 }
+
 
 
 

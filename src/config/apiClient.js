@@ -31,6 +31,7 @@ apiClient.interceptors.request.use(
       url.includes('/auth/login') ||
       url.includes('/auth/register') ||
       url.includes('/auth/forgot-password') ||
+      url.includes('/auth/request-password-reset') ||
       url.includes('/auth/reset-password') ||
       url.includes('/health');
 
@@ -235,3 +236,4 @@ apiClient.get = async (url, config) => {
 };
 
 export default apiClient;
+
