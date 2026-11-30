@@ -1,4 +1,4 @@
-import axios from 'axios';
+﻿import axios from 'axios';
 
 // Determine API base URL based on environment
 const getBaseURL = () => {
@@ -12,12 +12,12 @@ const getBaseURL = () => {
 // Create axios instance
 const apiClient = axios.create({
   baseURL: getBaseURL(),
-  timeout: 15000,
+  timeout: Number(import.meta.env.VITE_API_TIMEOUT) || 60000,
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
   },
-  withCredentials: true, // Enable credentials for CORS
+  withCredentials: false, // Enable credentials for CORS
 });
 
 // ============================================
