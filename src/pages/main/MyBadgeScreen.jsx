@@ -505,7 +505,7 @@ export default function MyBadgeScreen() {
 
   return (
     <div className="min-h-screen bg-white max-w-[430px] mx-auto pb-28 font-sans">
-      <div className="px-4 pt-3"><QrCheckInPanel isAdmin={true} /></div>
+      <div className="px-4 pt-3"><QrCheckInPanel /></div>
       
       {/* Header - EXACT ADOBE XD MATCH (White background, Black text) */}
       <div className="bg-white text-slate-900 px-5 pt-5 pb-3 flex items-center gap-3 border-b border-slate-50 sticky top-0 z-20">

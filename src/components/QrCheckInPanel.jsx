@@ -1,8 +1,11 @@
-﻿import React, { useEffect, useState } from 'react';
+import { useAuthStore } from '../store/authStore';
+import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import apiClient from '../config/apiClient';
 
-export default function QrCheckInPanel({ isAdmin = false }) {
+export default function QrCheckInPanel({ isAdmin: isAdminProp = false }) {
+  const { user } = useAuthStore();
+  const isAdmin = Boolean(isAdminProp || user?.is_admin || user?.role === 'admin');
   const [qrPayload, setQrPayload] = useState('');
   const [sessions, setSessions] = useState([]);
   const [selectedSession, setSelectedSession] = useState('');
