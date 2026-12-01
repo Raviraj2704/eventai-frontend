@@ -1,12 +1,54 @@
 ﻿import axios from 'axios';
 
 // Determine API base URL based on environment
-const getBaseURL = () => {
+const getOriginURL = () => {
   const raw = import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_BASE_URL;
-  const base = (raw || (import.meta.env.DEV
+  return (raw || (import.meta.env.DEV
     ? 'http://localhost:8000'
     : 'https://eventai-backend-8txu.onrender.com')).replace(/\/+$/, '');
+};
+
+const getBaseURL = () => {
+  const base = getOriginURL();
   return base.endsWith('/api/v1') ? base : `${base}/api/v1`;
+};
+
+// Silent non-blocking warm-up so Render + TLS are ready before first user action
+if (typeof window !== 'undefined' && !import.meta.env.DEV) {
+  const pingOrigin = getOriginURL().replace(/\/api\/v1$/, '');
+  fetch(`${pingOrigin}/ping`, { method: 'GET', mode: 'cors', keepalive: true }).catch(() => {});
+}
+
+// ============================================
+// CLIENT-SIDE CACHE (0ms Tab Switches + Deduplication)
+// ============================================
+const apiCache = new Map();
+const pendingRequests = new Map();
+const CACHE_TTL = 60 * 1000;        // 60s hard TTL
+const REVALIDATE_AFTER = 15 * 1000; // Background refresh after 15s
+
+const CACHEABLE_ENDPOINTS = [
+  '/sessions',
+  '/speakers',
+  '/announcements',
+  '/partnerships',
+  '/challenges',
+  '/leaderboard',
+  '/resources',
+  '/connections/contacts',
+  '/auth/me',
+  '/session-admin/me/roles',
+  '/session-hub/days',
+];
+
+export const clearApiCache = () => {
+  apiCache.clear();
+  pendingRequests.clear();
+};
+
+const buildCacheKey = (url, config) => {
+  const params = config?.params ? JSON.stringify(config.params) : '';
+  return `${url || ''}|${params}`;
 };
 
 // Create axios instance
@@ -17,7 +59,7 @@ const apiClient = axios.create({
     'Content-Type': 'application/json',
     'Accept': 'application/json',
   },
-  withCredentials: false, // Enable credentials for CORS
+  withCredentials: false,
 });
 
 // ============================================
@@ -33,7 +75,8 @@ apiClient.interceptors.request.use(
       url.includes('/auth/forgot-password') ||
       url.includes('/auth/request-password-reset') ||
       url.includes('/auth/reset-password') ||
-      url.includes('/health');
+      url.includes('/health') ||
+      url.includes('/ping');
 
     // Cancel protected requests cleanly before hitting the network if no token exists
     if (!token && !isPublicEndpoint) {
@@ -44,11 +87,15 @@ apiClient.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
+    // Clear client cache immediately on any write/mutation
+    const method = (config.method || 'get').toLowerCase();
+    if (method !== 'get' && method !== 'head' && method !== 'options') {
+      clearApiCache();
+    }
+
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 // Global flag outside the interceptor to prevent 401 spam loops
@@ -58,9 +105,7 @@ let isLoggingOut = false;
 // RESPONSE INTERCEPTOR
 // ============================================
 apiClient.interceptors.response.use(
-  (response) => {
-    return response;
-  },
+  (response) => response,
   (error) => {
     // Swallow pre-cancelled unauthenticated requests silently
     if (error?.silent || error?.cancelledNoToken) {
@@ -77,6 +122,7 @@ apiClient.interceptors.response.use(
     if (status === 401) {
       if (!isLoggingOut) {
         isLoggingOut = true;
+        clearApiCache();
 
         // Clear all auth data completely to break loops
         Object.keys(localStorage)
@@ -90,8 +136,6 @@ apiClient.interceptors.response.use(
 
         if (!isPublicPage) {
           window.dispatchEvent(new Event('auth-token-expired'));
-
-          // Reset flag after 2 seconds so they can log back in
           setTimeout(() => { isLoggingOut = false; }, 2000);
 
           return Promise.reject({
@@ -102,11 +146,9 @@ apiClient.interceptors.response.use(
           });
         }
       }
-      // If already logging out, swallow the error silently to prevent console spam
       return Promise.reject({ status: 401, silent: true });
     }
 
-    // Handle 403 Forbidden
     if (status === 403) {
       return Promise.reject({
         status: 403,
@@ -115,7 +157,6 @@ apiClient.interceptors.response.use(
       });
     }
 
-    // Handle 404 Not Found
     if (status === 404) {
       return Promise.reject({
         status: 404,
@@ -124,7 +165,6 @@ apiClient.interceptors.response.use(
       });
     }
 
-    // Handle 422 Validation Error
     if (status === 422) {
       return Promise.reject({
         status: 422,
@@ -134,7 +174,6 @@ apiClient.interceptors.response.use(
       });
     }
 
-    // Handle 500 Server Error
     if (status >= 500) {
       return Promise.reject({
         status,
@@ -143,16 +182,14 @@ apiClient.interceptors.response.use(
       });
     }
 
-    // Generic error response
     if (!isPublicPage) {
       return Promise.reject({
         status,
         message: data?.message || error.response?.statusText || 'An error occurred',
         data,
       });
-    } else {
-      return Promise.reject({ silent: true });
     }
+    return Promise.reject({ silent: true });
   }
 );
 
@@ -165,6 +202,7 @@ export function generateRequestId() {
 }
 
 export const clearAuthData = () => {
+  clearApiCache();
   Object.keys(localStorage)
     .filter((key) => key.startsWith('event'))
     .forEach((key) => localStorage.removeItem(key));
@@ -176,64 +214,74 @@ export const clearAuthData = () => {
 };
 
 export const setAuthToken = (token) => {
+  clearApiCache();
   if (token) {
     localStorage.setItem('access_token', token);
     apiClient.defaults.headers.common['Authorization'] = `Bearer ${token}`;
   }
 };
 
-export const getAuthToken = () => {
-  return localStorage.getItem('access_token');
-};
-
-export const isAuthenticated = () => {
-  return !!getAuthToken();
-};
-
-export const getAPIBaseURL = () => {
-  return getBaseURL();
-};
+export const getAuthToken = () => localStorage.getItem('access_token');
+export const isAuthenticated = () => !!getAuthToken();
+export const getAPIBaseURL = () => getBaseURL();
 
 // ============================================
-// REQUEST CACHING (Stops API Spam)
+// CACHED GET WITH STALE-WHILE-REVALIDATE
 // ============================================
-const apiCache = new Map();
-const pendingRequests = new Map();
-const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
-
 const originalGet = apiClient.get;
 
 apiClient.get = async (url, config) => {
-  const cacheableEndpoints = ['/session-admin/me/roles', '/session-hub/days'];
-  const shouldCache = cacheableEndpoints.some(endpoint => url?.includes(endpoint));
+  const isBinary = config?.responseType && config.responseType !== 'json';
+  const bypass = Boolean(config?.noCache);
+  const shouldCache =
+    !isBinary &&
+    !bypass &&
+    CACHEABLE_ENDPOINTS.some((endpoint) => url?.includes(endpoint));
 
-  if (shouldCache) {
-    const cached = apiCache.get(url);
-    if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
-      return Promise.resolve(cached.response);
-    }
-
-    if (pendingRequests.has(url)) {
-      return pendingRequests.get(url);
-    }
-
-    const requestPromise = originalGet.call(apiClient, url, config)
-      .then(response => {
-        apiCache.set(url, { response, timestamp: Date.now() });
-        pendingRequests.delete(url);
-        return response;
-      })
-      .catch(error => {
-        pendingRequests.delete(url);
-        throw error;
-      });
-
-    pendingRequests.set(url, requestPromise);
-    return requestPromise;
+  if (!shouldCache) {
+    return originalGet.call(apiClient, url, config);
   }
 
-  return originalGet.call(apiClient, url, config);
+  const key = buildCacheKey(url, config);
+  const cached = apiCache.get(key);
+  const now = Date.now();
+
+  if (cached && now - cached.timestamp < CACHE_TTL) {
+    // Silently refresh in background if older than 15s
+    if (now - cached.timestamp > REVALIDATE_AFTER && !pendingRequests.has(key)) {
+      const bgPromise = originalGet
+        .call(apiClient, url, config)
+        .then((res) => {
+          apiCache.set(key, { response: res, timestamp: Date.now() });
+          pendingRequests.delete(key);
+          return res;
+        })
+        .catch(() => {
+          pendingRequests.delete(key);
+        });
+      pendingRequests.set(key, bgPromise);
+    }
+    return Promise.resolve(cached.response);
+  }
+
+  if (pendingRequests.has(key)) {
+    return pendingRequests.get(key);
+  }
+
+  const requestPromise = originalGet
+    .call(apiClient, url, config)
+    .then((response) => {
+      apiCache.set(key, { response, timestamp: Date.now() });
+      pendingRequests.delete(key);
+      return response;
+    })
+    .catch((error) => {
+      pendingRequests.delete(key);
+      throw error;
+    });
+
+  pendingRequests.set(key, requestPromise);
+  return requestPromise;
 };
 
 export default apiClient;
-
