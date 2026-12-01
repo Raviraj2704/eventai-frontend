@@ -1,17 +1,40 @@
-import { useAuthStore } from '../store/authStore';
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
+import { useAuthStore } from '../store/authStore';
 import apiClient from '../config/apiClient';
+
+function detectAdmin(isAdminProp, storeUser) {
+  if (isAdminProp) return true;
+  let u = storeUser;
+  if (!u) {
+    try {
+      u = JSON.parse(localStorage.getItem('user') || 'null');
+    } catch {
+      u = null;
+    }
+  }
+  if (!u) return false;
+  const role = String(u.role || '').toLowerCase();
+  return Boolean(u.is_admin || u.isAdmin || role === 'admin' || role === 'organizer');
+}
 
 export default function QrCheckInPanel({ isAdmin: isAdminProp = false }) {
   const { user } = useAuthStore();
-  const isAdmin = Boolean(isAdminProp || user?.is_admin || user?.role === 'admin');
+  const isAdmin = detectAdmin(isAdminProp, user);
+
   const [qrPayload, setQrPayload] = useState('');
+  const [copied, setCopied] = useState(false);
   const [sessions, setSessions] = useState([]);
   const [selectedSession, setSelectedSession] = useState('');
   const [scanInput, setScanInput] = useState('');
   const [lastScan, setLastScan] = useState(null);
   const [busy, setBusy] = useState(false);
+
+  // Camera scanner state
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
+  const scanLoopRef = useRef(null);
 
   useEffect(() => {
     apiClient
@@ -33,15 +56,41 @@ export default function QrCheckInPanel({ isAdmin: isAdminProp = false }) {
     }
   }, [isAdmin]);
 
-  const handleScanCheckIn = async (e) => {
-    e.preventDefault();
-    if (!scanInput.trim() || !selectedSession) {
+  const stopCamera = () => {
+    if (scanLoopRef.current) {
+      cancelAnimationFrame(scanLoopRef.current);
+      scanLoopRef.current = null;
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
+    setCameraOpen(false);
+  };
+
+  useEffect(() => () => stopCamera(), []);
+
+  const handleCopyToken = async () => {
+    if (!qrPayload) return;
+    try {
+      await navigator.clipboard.writeText(qrPayload);
+      setCopied(true);
+      toast.success('Pass ID copied!');
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error('Could not copy automatically — long-press the code to copy');
+    }
+  };
+
+  const submitCheckIn = async (tokenValue) => {
+    const cleanToken = (tokenValue || '').trim();
+    if (!cleanToken || !selectedSession) {
       return toast.error('Select a session and enter or scan a QR pass');
     }
     setBusy(true);
     try {
       const res = await apiClient.post('/admin/checkin/scan', {
-        qr_payload: scanInput.trim(),
+        qr_payload: cleanToken,
         session_id: Number(selectedSession),
       });
       setLastScan(res.data);
@@ -55,6 +104,56 @@ export default function QrCheckInPanel({ isAdmin: isAdminProp = false }) {
       toast.error(err?.response?.data?.detail || 'Invalid QR pass');
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleScanCheckIn = (e) => {
+    e.preventDefault();
+    submitCheckIn(scanInput);
+  };
+
+  const startCameraScanner = async () => {
+    if (cameraOpen) {
+      stopCamera();
+      return;
+    }
+    if (!('BarcodeDetector' in window)) {
+      return toast.error('Live camera scan requires Chrome/Edge. Use Copy & Paste instead.');
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' },
+      });
+      streamRef.current = stream;
+      setCameraOpen(true);
+
+      setTimeout(async () => {
+        if (!videoRef.current) return;
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play();
+
+        const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+        const tick = async () => {
+          if (!videoRef.current || !streamRef.current) return;
+          try {
+            const codes = await detector.detect(videoRef.current);
+            if (codes.length > 0 && codes[0].rawValue) {
+              const detected = codes[0].rawValue.trim();
+              setScanInput(detected);
+              stopCamera();
+              submitCheckIn(detected);
+              return;
+            }
+          } catch {
+            // ignore frame read errors
+          }
+          scanLoopRef.current = requestAnimationFrame(tick);
+        };
+        scanLoopRef.current = requestAnimationFrame(tick);
+      }, 150);
+    } catch {
+      toast.error('Camera permission denied. Paste the pass ID manually.');
+      stopCamera();
     }
   };
 
@@ -107,9 +206,22 @@ export default function QrCheckInPanel({ isAdmin: isAdminProp = false }) {
         ) : (
           <div className="my-4 w-40 h-40 rounded-xl bg-neutral-100 animate-pulse" />
         )}
-        <p className="text-xs font-mono text-neutral-600 bg-neutral-100 px-3 py-1 rounded-md">
-          {qrPayload || 'Generating pass...'}
-        </p>
+
+        <div className="flex items-center gap-2 max-w-full">
+          <p className="text-xs font-mono text-neutral-700 bg-neutral-100 px-3 py-1.5 rounded-md select-all truncate">
+            {qrPayload || 'Generating pass...'}
+          </p>
+          {qrPayload && (
+            <button
+              type="button"
+              onClick={handleCopyToken}
+              className="px-2.5 py-1.5 text-xs font-medium rounded-md bg-neutral-900 text-white hover:bg-neutral-800 transition shrink-0"
+            >
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+          )}
+        </div>
+
         <p className="text-[11px] text-neutral-500 mt-2">
           Present this code at any session door for instant check-in (+25 pts)
         </p>
@@ -124,7 +236,7 @@ export default function QrCheckInPanel({ isAdmin: isAdminProp = false }) {
                 Organizer Check-In & Analytics
               </h4>
               <p className="text-xs text-neutral-500">
-                Verify attendee QR passes or export attendance logs
+                Scan attendee QR passes or export attendance logs
               </p>
             </div>
             <button
@@ -159,14 +271,27 @@ export default function QrCheckInPanel({ isAdmin: isAdminProp = false }) {
                 className="flex-1 px-3 py-2 text-sm bg-neutral-50 border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400"
               />
               <button
+                type="button"
+                onClick={startCameraScanner}
+                className="px-3 py-2 text-xs font-medium rounded-lg bg-neutral-100 text-neutral-900 border border-neutral-300 hover:bg-neutral-200 transition shrink-0"
+              >
+                {cameraOpen ? 'Stop' : 'Scan QR'}
+              </button>
+              <button
                 type="submit"
                 disabled={busy}
-                className="px-4 py-2 text-sm font-medium rounded-lg bg-neutral-900 text-white hover:bg-neutral-800 disabled:opacity-50 transition"
+                className="px-4 py-2 text-sm font-medium rounded-lg bg-neutral-900 text-white hover:bg-neutral-800 disabled:opacity-50 transition shrink-0"
               >
                 Check In
               </button>
             </div>
           </form>
+
+          {cameraOpen && (
+            <div className="rounded-xl overflow-hidden border border-neutral-200 bg-black">
+              <video ref={videoRef} playsInline muted className="w-full max-h-64 object-cover" />
+            </div>
+          )}
 
           {lastScan && (
             <div className="p-3 rounded-lg bg-neutral-50 border border-neutral-200 text-xs text-neutral-700">
