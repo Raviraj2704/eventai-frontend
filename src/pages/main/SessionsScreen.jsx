@@ -1,4 +1,5 @@
-﻿// ============================================================================
+﻿import SmartAgendaBuilder from '../../components/SmartAgendaBuilder';
+// ============================================================================
 // Sessions Screen (matches the reference video & Adobe XD Filter Design)
 // File: src/pages/main/SessionsScreen.jsx
 // ============================================================================
@@ -363,6 +364,7 @@ export default function SessionsScreen() {
 
   return (
     <div className="min-h-screen bg-white max-w-[430px] mx-auto pb-28">
+      <div className="px-4 pt-3"><SmartAgendaBuilder /></div>
       {/* Header */}
       <div className="flex justify-between items-center px-4 pt-5 pb-3">
         <h1 className="text-2xl font-bold text-slate-900">Sessions</h1>
@@ -633,3 +635,4 @@ export default function SessionsScreen() {
     </div>
   );
 }
+
